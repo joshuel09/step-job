@@ -100,6 +100,27 @@ test("a restore reminder survives reload, stays with its account and clears afte
   await expect(restore).toHaveCount(0);
 });
 
+test("recovery expires while settings stays open", async ({ page }) => {
+  await page.clock.install({ time: new Date("2030-01-01T00:00:00Z") });
+  await page.clock.pauseAt(new Date("2030-01-01T00:00:01Z"));
+  await signIn(page);
+  await mockDelete(page, "2030-01-01T00:00:06Z");
+  let restores = 0;
+  await page.route("**/api/v1/profile/restore", (route) => {
+    restores++;
+    return route.fulfill({ status: 200, contentType: "application/json", body: "{}" });
+  });
+  await beginDelete(page);
+  const restore = page.getByRole("button", { name: "Restore my profile" });
+  await expect(restore).toBeEnabled();
+  await page.clock.runFor(5000);
+  await expect(restore).toBeDisabled();
+  await expect(page.getByRole("status")).toHaveText(
+    "The recovery window has ended. This profile can no longer be restored.",
+  );
+  expect(restores).toBe(0);
+});
+
 test("an expired restore reminder is removed on reload", async ({ page }) => {
   await page
     .context()
@@ -131,36 +152,83 @@ test("an expired restore reminder is removed on reload", async ({ page }) => {
   ).toEqual([]);
 });
 
-test("a malformed receipt is removed instead of shown", async ({ page }) => {
-  await signIn(page);
-  await mockDelete(page);
-  await beginDelete(page);
-  await page.evaluate(() => {
-    const key = Object.keys(localStorage).find((name) =>
-      name.startsWith("step-job:profile-deletion:"),
-    );
-    if (!key) throw new Error("receipt key missing");
-    localStorage.setItem(
-      key,
-      JSON.stringify({ erased_immediately: [7], recoverable_until: "2099-01-01T00:00:00Z" }),
-    );
+for (const damaged of [
+  { erased_immediately: [7], recoverable_until: "2099-01-01T00:00:00Z" },
+  { erased_immediately: [], recoverable_until: "not-a-date" },
+]) {
+  test(`a malformed receipt is removed: ${JSON.stringify(damaged)}`, async ({ page }) => {
+    await signIn(page);
+    await mockDelete(page);
+    await beginDelete(page);
+    await page.evaluate((damaged) => {
+      const key = Object.keys(localStorage).find((name) =>
+        name.startsWith("step-job:profile-deletion:"),
+      );
+      if (!key) throw new Error("receipt key missing");
+      localStorage.setItem(key, JSON.stringify(damaged));
+    }, damaged);
+    await page.reload();
+    await expect(page.getByRole("button", { name: "Restore my profile" })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Delete my profile" })).toBeVisible();
+    expect(
+      await page.evaluate(() =>
+        Object.keys(localStorage).filter((key) => key.startsWith("step-job:profile-deletion:")),
+      ),
+    ).toEqual([]);
   });
-  await page.reload();
-  await expect(page.getByRole("button", { name: "Restore my profile" })).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Delete my profile" })).toBeVisible();
-});
+}
+
+for (const failure of ["http", "network"] as const) {
+  test(`failed export (${failure}) shows an error and allows retry`, async ({ page }) => {
+    const owner = randomUUID();
+    await signIn(page, owner);
+    let attempts = 0;
+    const downloads: string[] = [];
+    page.on("download", (download) => downloads.push(download.suggestedFilename()));
+    await page.route("**/api/v1/profile/export", (route) => {
+      expect(route.request().headers().authorization).toBe(`Bearer ${owner}`);
+      attempts++;
+      if (attempts > 1) {
+        return route.fulfill({
+          status: 200,
+          contentType: "application/zip",
+          body: "dummy export",
+        });
+      }
+      return failure === "network"
+        ? route.abort()
+        : route.fulfill({ status: 500, body: "private server detail" });
+    });
+    await page.goto("/en/profile/settings");
+    const button = page.getByRole("button", { name: "Download export" });
+    await button.click();
+    await expect(page.getByRole("main").getByRole("alert")).toContainText("We couldn't export your profile");
+    await expect(button).toBeEnabled();
+    expect(downloads).toEqual([]);
+    await expect(page.getByRole("main")).not.toContainText("private server detail");
+    const downloaded = page.waitForEvent("download");
+    await button.click();
+    expect((await downloaded).suggestedFilename()).toBe("step-job-profile.zip");
+    await expect(page.getByText("We couldn't export your profile. Please try again.")).toHaveCount(0);
+  });
+}
 
 test("unavailable browser storage explains why the reminder cannot load in Japanese", async ({
   page,
 }) => {
+  await signIn(page);
   await page.addInitScript(() => {
+    const original = Storage.prototype.getItem;
     Storage.prototype.getItem = function (key) {
-      if (key.startsWith("step-job:profile-deletion:"))
+      if (key.startsWith("step-job:profile-deletion:")) {
+        document.documentElement.dataset.recoveryReadBlocked = "true";
         throw new DOMException("blocked", "SecurityError");
-      return null;
+      }
+      return original.call(this, key);
     };
   });
   await page.goto("/ja/profile/settings");
+  await expect(page.locator("html")).toHaveAttribute("data-recovery-read-blocked", "true");
   await expect(page.getByText(/このアカウントの復元情報を読み込めませんでした/)).toBeVisible();
   await expect(page.getByRole("main")).not.toContainText("Browser storage is unavailable");
 });
@@ -209,13 +277,15 @@ test("storage write failure says deletion succeeded and keeps the current restor
 test("failed restore keeps the receipt so the user can retry", async ({ page }) => {
   await signIn(page);
   await mockDelete(page);
-  await page.route("**/api/v1/profile/restore", (route) =>
-    route.fulfill({
-      status: 500,
+  let attempts = 0;
+  await page.route("**/api/v1/profile/restore", (route) => {
+    attempts++;
+    return route.fulfill({
+      status: attempts === 1 ? 500 : 200,
       contentType: "application/json",
-      body: JSON.stringify({ code: "private server detail" }),
-    }),
-  );
+      body: attempts === 1 ? JSON.stringify({ code: "private server detail" }) : "{}",
+    });
+  });
   await beginDelete(page);
   const restore = page.getByRole("button", { name: "Restore my profile" });
   await restore.click();
@@ -224,6 +294,22 @@ test("failed restore keeps the receipt so the user can retry", async ({ page }) 
   );
   await expect(restore).toBeEnabled();
   await expect(page.getByRole("main")).not.toContainText("private server detail");
+  await page.reload();
+  await expect(restore).toBeVisible();
+  await restore.click();
+  await expect(page.getByRole("button", { name: "Delete my profile" })).toBeVisible();
+  expect(attempts).toBe(2);
+  await expect.poll(() => page.evaluate(() =>
+    Object.keys(localStorage).filter((key) => key.startsWith("step-job:profile-deletion:")),
+  )).toEqual([]);
+  await page.reload();
+  await expect(restore).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Delete my profile" })).toBeVisible();
+  expect(
+    await page.evaluate(() =>
+      Object.keys(localStorage).filter((key) => key.startsWith("step-job:profile-deletion:")),
+    ),
+  ).toEqual([]);
 });
 
 test("failed reminder cleanup says the profile was restored", async ({ page }) => {

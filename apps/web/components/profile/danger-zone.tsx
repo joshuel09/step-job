@@ -5,11 +5,11 @@ import { useEffect, useState } from "react";
 
 import { currentUserId, isUserId } from "@/lib/dev-session";
 import { api } from "@/lib/api";
+import { parseReceipt, recoveryExpired, type DeletionReceipt } from "@/lib/deletion-receipt";
 
 import { Section } from "./form-primitives";
 
 const RECEIPT_KEY = "step-job:profile-deletion:";
-type DeletionReceipt = Awaited<ReturnType<typeof api.deleteProfile>>;
 type StorageProblem = "unavailable" | "save" | "clear";
 
 /** Bind the local reminder to its owner without storing the bearer UUID. */
@@ -22,27 +22,6 @@ async function receiptKey(): Promise<string | null> {
     byte.toString(16).padStart(2, "0"),
   ).join("");
   return `${RECEIPT_KEY}${owner}`;
-}
-
-/** Reject damaged or expired reminders before showing a restore action. */
-function parseReceipt(value: string): DeletionReceipt | null {
-  try {
-    const candidate: unknown = JSON.parse(value);
-    if (!candidate || typeof candidate !== "object") return null;
-    const receipt = candidate as Record<string, unknown>;
-    if (
-      !Array.isArray(receipt.erased_immediately) ||
-      !receipt.erased_immediately.every((field) => typeof field === "string") ||
-      typeof receipt.recoverable_until !== "string" ||
-      Date.parse(receipt.recoverable_until) <= Date.now()
-    ) return null;
-    return {
-      erased_immediately: receipt.erased_immediately,
-      recoverable_until: receipt.recoverable_until,
-    } as DeletionReceipt;
-  } catch {
-    return null;
-  }
 }
 
 /**
@@ -62,6 +41,16 @@ export function DangerZone() {
   const [storageProblem, setStorageProblem] = useState<StorageProblem | null>(null);
   const [restoreError, setRestoreError] = useState(false);
   const [deleteError, setDeleteError] = useState(false);
+  const [exportError, setExportError] = useState(false);
+  const [expired, setExpired] = useState(false);
+
+  useEffect(() => {
+    if (!receipt) return;
+    const check = () => setExpired(recoveryExpired(receipt.recoverable_until));
+    check();
+    const timer = window.setInterval(check, 1000);
+    return () => window.clearInterval(timer);
+  }, [receipt]);
 
   useEffect(() => {
     let active = true;
@@ -91,18 +80,17 @@ export function DangerZone() {
 
   async function onExport() {
     setPending(true);
+    setExportError(false);
     try {
-      const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000/api/v1"}/profile/export`,
-        { method: "POST", credentials: "include" },
-      );
-      const blob = await response.blob();
+      const blob = await api.exportProfile();
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
       link.download = "step-job-profile.zip";
       link.click();
       URL.revokeObjectURL(url);
+    } catch {
+      setExportError(true);
     } finally {
       setPending(false);
     }
@@ -133,6 +121,10 @@ export function DangerZone() {
 
   /** Restore server data first, then remove the local reminder. */
   async function onRestore() {
+    if (!receipt || recoveryExpired(receipt.recoverable_until)) {
+      setExpired(true);
+      return;
+    }
     setPending(true);
     setRestoreError(false);
     try {
@@ -193,7 +185,8 @@ export function DangerZone() {
             {t("restoreFailed")}
           </p>
         )}
-        <button type="button" onClick={onRestore} disabled={pending} className="btn-form mt-4">
+        {expired && <p role="status" className="mt-2 text-sm">{t("recoveryExpired")}</p>}
+        <button type="button" onClick={onRestore} disabled={pending || expired} className="btn-form mt-4">
           {t("restore")}
         </button>
       </Section>
@@ -209,6 +202,11 @@ export function DangerZone() {
       )}
       <Section title={t("exportTitle")}>
         <p className="explain">{t("exportExplanation")}</p>
+        {exportError && (
+          <p role="alert" className="field-error mt-2">
+            {t("exportFailed")}
+          </p>
+        )}
         <button type="button" onClick={onExport} disabled={pending} className="btn-quiet mt-3">
           {t("export")}
         </button>
