@@ -1,9 +1,12 @@
+import { z } from "zod";
+
 import type { api } from "./api";
 
 export type DeletionReceipt = Awaited<ReturnType<typeof api.deleteProfile>>;
+const recoveryDeadline = z.string().datetime({ offset: true });
 
 export function recoveryExpired(deadline: string, now = Date.now()): boolean {
-  return !(Date.parse(deadline) > now);
+  return !recoveryDeadline.safeParse(deadline).success || !(Date.parse(deadline) > now);
 }
 
 /** Reject damaged or expired reminders before showing a restore action. */

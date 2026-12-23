@@ -100,11 +100,11 @@ test("a restore reminder survives reload, stays with its account and clears afte
   await expect(restore).toHaveCount(0);
 });
 
-test("recovery expires while settings stays open", async ({ page }) => {
+test("local expiry warns without overruling server-authorized recovery", async ({ page }) => {
   await page.clock.install({ time: new Date("2030-01-01T00:00:00Z") });
   await page.clock.pauseAt(new Date("2030-01-01T00:00:01Z"));
   await signIn(page);
-  await mockDelete(page, "2030-01-01T00:00:06Z");
+  await mockDelete(page, "2030-01-01T00:00:06.500Z");
   let restores = 0;
   await page.route("**/api/v1/profile/restore", (route) => {
     restores++;
@@ -113,12 +113,15 @@ test("recovery expires while settings stays open", async ({ page }) => {
   await beginDelete(page);
   const restore = page.getByRole("button", { name: "Restore my profile" });
   await expect(restore).toBeEnabled();
-  await page.clock.runFor(5000);
-  await expect(restore).toBeDisabled();
+  await page.clock.runFor(5500);
+  await expect(restore).toBeEnabled();
   await expect(page.getByRole("status")).toHaveText(
-    "The recovery window has ended. This profile can no longer be restored.",
+    "The recovery deadline appears to have passed. You can still ask the server to restore your profile.",
   );
   expect(restores).toBe(0);
+  await restore.click();
+  await expect(page.getByRole("button", { name: "Delete my profile" })).toBeVisible();
+  expect(restores).toBe(1);
 });
 
 test("an expired restore reminder is removed on reload", async ({ page }) => {
@@ -209,7 +212,7 @@ for (const failure of ["http", "network"] as const) {
     const downloaded = page.waitForEvent("download");
     await button.click();
     expect((await downloaded).suggestedFilename()).toBe("step-job-profile.zip");
-    await expect(page.getByText("We couldn't export your profile. Please try again.")).toHaveCount(0);
+    await expect(page.getByText("We couldn't export your profile. No export file was downloaded. Please try again.")).toHaveCount(0);
   });
 }
 

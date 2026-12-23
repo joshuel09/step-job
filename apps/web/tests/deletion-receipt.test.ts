@@ -33,6 +33,9 @@ describe("the saved deletion receipt", () => {
 
   it.each([
     ["unparseable date", "not-a-date"],
+    ["impossible February 30", "2027-02-30T00:00:00Z"],
+    ["impossible February 31", "2027-02-31T00:00:00Z"],
+    ["non-leap February 29", "2027-02-29T00:00:00Z"],
     ["expired deadline", "2026-12-03T12:00:00Z"],
     ["deadline equal to now", NOW.toISOString()],
   ])("rejects an %s", (_, recoverable_until) => {
@@ -56,6 +59,13 @@ describe("the saved deletion receipt", () => {
   it("rejects broken JSON", () => {
     expect(parseReceipt("{")).toBeNull();
   });
+
+  it.each(["2028-02-29T00:00:00Z", "2028-02-29T00:00:00+09:00"])(
+    "accepts a real leap-day deadline: %s", (recoverable_until) => {
+      const leapDay = { ...receipt, recoverable_until };
+      expect(parseReceipt(JSON.stringify(leapDay))).toEqual(leapDay);
+    },
+  );
 
   it("accepts an empty erased-fields list", () => {
     const empty = { ...receipt, erased_immediately: [] };

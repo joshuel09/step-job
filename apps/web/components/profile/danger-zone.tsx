@@ -47,9 +47,19 @@ export function DangerZone() {
   useEffect(() => {
     if (!receipt) return;
     const check = () => setExpired(recoveryExpired(receipt.recoverable_until));
-    check();
+    let deadlineTimer: number | undefined;
+    const schedule = () => {
+      check();
+      const remaining = Date.parse(receipt.recoverable_until) - Date.now();
+      // Browser timers overflow beyond about 25 days; recheck long windows in chunks.
+      if (remaining > 0) deadlineTimer = window.setTimeout(schedule, Math.min(remaining, 2_147_483_647));
+    };
+    schedule();
     const timer = window.setInterval(check, 1000);
-    return () => window.clearInterval(timer);
+    return () => {
+      window.clearInterval(timer);
+      window.clearTimeout(deadlineTimer);
+    };
   }, [receipt]);
 
   useEffect(() => {
@@ -121,10 +131,6 @@ export function DangerZone() {
 
   /** Restore server data first, then remove the local reminder. */
   async function onRestore() {
-    if (!receipt || recoveryExpired(receipt.recoverable_until)) {
-      setExpired(true);
-      return;
-    }
     setPending(true);
     setRestoreError(false);
     try {
@@ -186,7 +192,7 @@ export function DangerZone() {
           </p>
         )}
         {expired && <p role="status" className="mt-2 text-sm">{t("recoveryExpired")}</p>}
-        <button type="button" onClick={onRestore} disabled={pending || expired} className="btn-form mt-4">
+        <button type="button" onClick={onRestore} disabled={pending} className="btn-form mt-4">
           {t("restore")}
         </button>
       </Section>
