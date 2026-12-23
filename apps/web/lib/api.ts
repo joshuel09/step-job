@@ -236,6 +236,19 @@ export const api = {
   cancelImport: (id: string) =>
     request<CareerImport>(`/profile/imports/${id}/cancel`, { method: "POST" }),
 
+  exportProfile: async (): Promise<Blob> => {
+    const response = await fetch(`${BASE}/profile/export`, {
+      method: "POST",
+      headers: authorization(await currentUserId()),
+      credentials: "include",
+      cache: "no-store",
+    });
+    if (!response.ok) {
+      throw new ApiError(response.status, "export_failed", "Profile export failed");
+    }
+    return response.blob();
+  },
+
   deleteProfile: () =>
     request<{ erased_immediately: string[]; recoverable_until: string }>("/profile", {
       method: "DELETE",
