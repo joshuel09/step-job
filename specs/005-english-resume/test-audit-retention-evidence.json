@@ -1,0 +1,22 @@
+{
+  "checkpoint": "2026-12-16",
+  "scope": "Three schema-only retention tests; runtime storage guarantees not proven",
+  "collected_case_count": 3,
+  "mutations": [
+    {
+      "mutation": "introduce a binary document column",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_traceability.py::TestTheDocumentItselfIsNotRetained::test_no_column_in_the_schema_could_hold_a_file",
+        "apps/api/tests/integration/test_resume_traceability.py::TestTheDocumentItselfIsNotRetained::test_no_column_is_named_for_a_document"
+      ]
+    },
+    {
+      "mutation": "omit expected snapshot registration",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_traceability.py::TestTheDocumentItselfIsNotRetained::test_the_walk_covers_this_feature_s_tables"
+      ]
+    }
+  ]
+}

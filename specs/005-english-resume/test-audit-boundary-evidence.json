@@ -1,0 +1,144 @@
+{
+  "checkpoint": "2026-12-15",
+  "base_commit": "24ebaa5b0bb7c9c3573257a43ff476fc05a65b46",
+  "scope": "Model-boundary unit tests only; full T066 incomplete",
+  "collected_case_count": 88,
+  "mutations": [
+    {
+      "mutation": "each feature module names a provider SDK",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[__init__.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[main.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[career/service.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[career/duplicates.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[career/snapshots.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[career/models.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[career/stories.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[career/__init__.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[career/export.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[career/schemas.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[career/deletion.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[career/router.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[career/proposals.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[career/validation.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[core/logging.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[core/__init__.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[core/text.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[core/settings.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[core/errors.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[core/identity.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[resume/service.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[resume/sections.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[resume/render.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[resume/__init__.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[resume/schemas.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[resume/router.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[resume/readiness.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[imports/queue.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[imports/service.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[imports/models.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[imports/documents.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[imports/__init__.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[imports/prompts.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[imports/schemas.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[imports/extraction.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[imports/conflicts.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[imports/dates.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[imports/router.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[imports/evidence.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[ai/fake.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[ai/provider.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[ai/__init__.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[ai/schemas.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[rirekisho/service.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[rirekisho/render.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[rirekisho/disclosure.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[rirekisho/__init__.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[rirekisho/schemas.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[rirekisho/router.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[rirekisho/readiness.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[rirekisho/rows.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[db/soft_delete.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[db/session.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[db/__init__.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[db/base.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[documents/typography.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[documents/__init__.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[documents/dates.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[shokumu/service.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[shokumu/sections.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[shokumu/render.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[shokumu/__init__.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[shokumu/summary.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[shokumu/schemas.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[shokumu/router.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[shokumu/readiness.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[translations/service.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[translations/models.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[translations/fingerprint.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[translations/__init__.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[translations/prompts.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[translations/schemas.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[translations/router.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[translations/entries.py]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[translations/drafting.py]"
+      ]
+    },
+    {
+      "mutation": "feature code names a concrete provider",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_the_concrete_provider"
+      ]
+    },
+    {
+      "mutation": "default factory returns wrong provider",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/unit/test_ai_boundary.py::test_the_default_provider_never_reaches_the_network"
+      ]
+    },
+    {
+      "mutation": "provider protocol requires unavailable capability",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/unit/test_ai_boundary.py::test_the_fake_satisfies_the_protocol"
+      ]
+    },
+    {
+      "mutation": "extraction receives profile access",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/unit/test_ai_boundary.py::test_the_provider_receives_only_text"
+      ]
+    },
+    {
+      "mutation": "translation receives session access",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/unit/test_ai_boundary.py::test_drafting_a_translation_also_receives_only_text"
+      ]
+    },
+    {
+      "mutation": "boundary scanner misses all imports",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/unit/test_ai_boundary.py::test_the_guard_sees_every_way_of_naming_the_boundary[from app.ai import get_provider]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_the_guard_sees_every_way_of_naming_the_boundary[from app.ai.provider import AIProvider]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_the_guard_sees_every_way_of_naming_the_boundary[from app import ai]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_the_guard_sees_every_way_of_naming_the_boundary[import app.ai]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_the_guard_sees_every_way_of_naming_the_boundary[import app.ai.fake]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_the_guard_sees_every_way_of_naming_the_boundary[from ..ai import get_provider]",
+        "apps/api/tests/unit/test_ai_boundary.py::test_the_guard_sees_every_way_of_naming_the_boundary[from .. import ai]"
+      ]
+    },
+    {
+      "mutation": "resume can reach provider factory",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/unit/test_ai_boundary.py::test_generation_cannot_reach_a_model"
+      ]
+    }
+  ]
+}

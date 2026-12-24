@@ -1,0 +1,58 @@
+{
+  "checkpoint": "2026-12-17",
+  "scope": "Seven previously pending cases without engine fixture dependency",
+  "collected_case_count": 7,
+  "baseline_passed": 7,
+  "restored_passed": 7,
+  "mutations": [
+    {
+      "mutation": "oracle discards an invented name",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_proper_nouns.py::TestWhatThePageCarries::test_the_oracle_reports_a_name_nobody_supplied"
+      ]
+    },
+    {
+      "mutation": "oracle retains document separators",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_proper_nouns.py::TestWhatThePageCarries::test_the_oracle_passes_the_line_the_renderer_writes"
+      ]
+    },
+    {
+      "mutation": "one provider binding is not armed",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_truthfulness.py::TestNoModelCanBeReached::test_the_trap_is_armed"
+      ]
+    },
+    {
+      "mutation": "new provider binding outside fixture list",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_truthfulness.py::TestNoModelCanBeReached::test_the_list_of_bindings_is_the_whole_list"
+      ]
+    },
+    {
+      "mutation": "request defaults to excluding skills",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_resume.py::TestDocumentedRequest::test_include_skills_defaults_as_documented"
+      ]
+    },
+    {
+      "mutation": "contract adds an untested response",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_translations.py::TestEveryDocumentedStatusActuallyHappens::test_the_documented_set_is_the_one_these_tests_cover"
+      ]
+    },
+    {
+      "mutation": "contract omits stale query parameter",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_translations.py::TestWhatTheListRouteIsDocumentedToTake::test_the_stale_filter_is_a_documented_parameter"
+      ]
+    }
+  ]
+}

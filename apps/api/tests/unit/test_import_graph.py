@@ -8,6 +8,7 @@ in the alias list, and `from ..imports.dates import year_to_era`, where
 `node.module` says `imports.dates` and means something else entirely.
 """
 
+import signal
 from pathlib import Path
 
 import pytest
@@ -119,8 +120,19 @@ class TestAnIndirectPath:
             "documents", "a", f"from app.documents.{FIXTURE_PREFIX}b import nothing"
         )
         write_module("documents", "b", f"from app.documents.{FIXTURE_PREFIX}a import nothing")
+        previous = signal.getsignal(signal.SIGALRM)
 
-        assert reaches(first, "app.imports", root=APP) == set()
+        def timed_out(*_):
+            # Filesystem helpers can swallow OSError, including TimeoutError.
+            raise AssertionError("the import walk did not stop at a cycle")
+
+        signal.signal(signal.SIGALRM, timed_out)
+        signal.setitimer(signal.ITIMER_REAL, 2)
+        try:
+            assert reaches(first, "app.imports", root=APP) == set()
+        finally:
+            signal.setitimer(signal.ITIMER_REAL, 0)
+            signal.signal(signal.SIGALRM, previous)
 
     def test_a_package_initialiser_counts(self, write_module, write_initialiser):
         """Importing `app.career.models` runs `app/career/__init__.py`

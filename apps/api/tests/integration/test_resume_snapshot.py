@@ -17,7 +17,6 @@ from datetime import UTC, datetime
 import pytest
 from app.career import snapshots
 from app.career.models import Locale, WorkExperience
-from app.resume.service import DOCUMENT_REF
 from app.translations.models import EntryTranslation, TranslatableEntry
 from sqlalchemy import select
 
@@ -62,7 +61,7 @@ class TestTheRecordOfWhatWasSent:
     ):
         snapshot = snapshots.read(session, resume_profile, _generate(client, auth_headers))
 
-        assert snapshot.document_ref == DOCUMENT_REF
+        assert snapshot.document_ref == "english-resume"
 
     def test_the_identity_leads_the_entries(self, client, auth_headers, session, resume_profile):
         """A profile holding only a name and one role still produces a
