@@ -1,0 +1,14 @@
+{
+  "checkpoint": "2026-12-23",
+  "scope": "One snapshot document-reference guard; other snapshot cases not mutation-audited here",
+  "mutations": [
+    {
+      "mutation": "wrong document reference",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_snapshot.py::TestTheRecordOfWhatWasSent::test_the_snapshot_is_labelled_for_this_document"
+      ]
+    }
+  ],
+  "restored_module_passed": 9
+}

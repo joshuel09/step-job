@@ -137,12 +137,12 @@ class TestTheEraTableIsUnreachable:
         履歴書 and the 職務経歴書 still need it."""
         from app.imports.dates import year_to_era
 
-        assert year_to_era(2021)[0] == "令和"
+        assert year_to_era(2021) == ("令和", 3)
 
     def test_and_a_japanese_date_is_still_available_to_those_documents(self):
         from app.imports.dates import format_year_month
 
-        assert "令和" in format_year_month(date(2021, 3, 1))
+        assert format_year_month(date(2021, 3, 1)) == "令和3年3月"
 
 
 class TestWhatTheLocaleCannotChange:

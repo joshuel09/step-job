@@ -1,0 +1,65 @@
+{
+  "checkpoint": "2026-12-24",
+  "scope": "All nine snapshot module cases, including prior document-reference evidence",
+  "collected_case_count": 9,
+  "restored_module_passed": 9,
+  "mutations": [
+    {
+      "mutation": "wrong document reference",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_snapshot.py::TestTheRecordOfWhatWasSent::test_the_snapshot_is_labelled_for_this_document"
+      ]
+    },
+    {
+      "mutation": "identity no longer leads",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_snapshot.py::TestTheRecordOfWhatWasSent::test_the_identity_leads_the_entries"
+      ],
+      "failure_mode": "assertion failure"
+    },
+    {
+      "mutation": "omit rendered entry identifiers",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_snapshot.py::TestTheRecordOfWhatWasSent::test_every_rendered_entry_is_captured"
+      ],
+      "failure_mode": "assertion failure"
+    },
+    {
+      "mutation": "omit printed English from snapshot",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_snapshot.py::TestTheRecordOfWhatWasSent::test_the_english_that_was_printed_is_recorded"
+      ],
+      "failure_mode": "assertion failure"
+    },
+    {
+      "mutation": "rebuild historic rendered content from live rows",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_snapshot.py::TestTheRecordOfWhatWasSent::test_and_it_survives_the_approval_being_edited",
+        "apps/api/tests/integration/test_resume_snapshot.py::TestTheRecordOfWhatWasSent::test_and_it_survives_the_entry_itself_being_edited"
+      ],
+      "failure_mode": "assertion failure"
+    },
+    {
+      "mutation": "leave dates and UUIDs unconverted for JSON storage",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_snapshot.py::TestTheRecordOfWhatWasSent::test_the_payload_is_json_a_column_will_take"
+      ],
+      "failure_mode": "runtime JSON serialization error"
+    },
+    {
+      "mutation": "capture full private identity instead of printed fields",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_snapshot.py::TestTheRecordOfWhatWasSent::test_nothing_withheld_reaches_the_payload",
+        "apps/api/tests/integration/test_resume_snapshot.py::TestTheRecordOfWhatWasSent::test_the_identity_is_captured_as_the_three_fields_the_document_uses"
+      ],
+      "failure_mode": "assertion failure"
+    }
+  ]
+}

@@ -22,6 +22,7 @@ from app.documents.typography import (
     register_font,
     wrap,
 )
+from reportlab.lib.pagesizes import A4, B5
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfgen.canvas import Canvas
 
@@ -78,9 +79,9 @@ class TestPaperSizes:
         assert letter[0] > a4[0], "wider"
         assert letter[1] < a4[1], "and shorter"
 
-    @pytest.mark.parametrize("name", ["A4", "b5", "B5"])
-    def test_the_name_is_read_however_it_is_cased(self, name):
-        assert page_size(name) == page_size(name.lower())
+    @pytest.mark.parametrize(("name", "expected"), [("a4", A4), ("A4", A4), ("b5", B5), ("B5", B5)])
+    def test_the_name_is_read_however_it_is_cased(self, name, expected):
+        assert page_size(name) == expected
 
     @pytest.mark.parametrize("name", ["a3", "legal", "", "a4 "])
     def test_an_unknown_size_is_refused_by_name(self, name):
@@ -294,10 +295,12 @@ class TestALineBreakTheUserTyped:
 
     def test_a_paragraph_too_wide_for_the_page_still_wraps(self):
         """Both rules at once: split on the break, then wrap each part."""
-        drawn = self._drawn("Short.\n" + "word " * 200)
+        paragraph = "word " * 200
+        drawn = self._drawn("Short.\n" + paragraph)
 
         assert drawn[0] == "Short."
         assert len(drawn) > 2, "the long paragraph wrapped"
+        assert " ".join(line.strip() for line in drawn[1:]) == paragraph.strip()
 
     def test_a_trailing_newline_does_not_draw_an_empty_line(self):
         """It would push everything after it down by a line for no reason
@@ -361,8 +364,13 @@ class TestAnEntryTallerThanThePage:
         page.canvas.showPage = lambda: None  # type: ignore[method-assign]
 
         page.y = MARGIN + LINE_HEIGHT * 2  # room for two lines, not three
+        page_top = page.height - MARGIN
         page.line("One.\nTwo.\nThree.")
 
-        assert len({y for y, _ in drawn}) == 3
+        assert [y for y, _ in drawn] == [
+            page_top,
+            page_top - LINE_HEIGHT,
+            page_top - 2 * LINE_HEIGHT,
+        ], "the three lines stayed together on page two"
         assert page.pages == 2, "it moved to a new page"
         assert all(y >= MARGIN for y, _ in drawn)

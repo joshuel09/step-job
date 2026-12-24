@@ -1,0 +1,2629 @@
+{
+  "checkpoint": "2026-12-24",
+  "scope": "Explicit feature-005 modules and selected shared guards; not a proof of the entire T066 scope",
+  "collection_only": true,
+  "database_classification": "Static engine fixture dependency; not an execution result",
+  "counts": {
+    "collected": 523,
+    "audit_recorded": 313,
+    "audit_pending": 210,
+    "database_fixture": 219
+  },
+  "tests": [
+    {
+      "nodeid": "apps/api/tests/unit/test_documents_typography.py::TestTheFont::test_it_is_registered_once_at_import",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_documents_typography.py::TestTheFont::test_registering_again_does_not_reload_the_file",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_documents_typography.py::TestTheFont::test_a_missing_font_is_refused_loudly",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_documents_typography.py::TestPaperSizes::test_both_conventional_japanese_sizes_are_offered",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_documents_typography.py::TestPaperSizes::test_letter_is_offered_too",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_documents_typography.py::TestPaperSizes::test_the_name_is_read_however_it_is_cased[a4-expected0]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_documents_typography.py::TestPaperSizes::test_the_name_is_read_however_it_is_cased[A4-expected1]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_documents_typography.py::TestPaperSizes::test_the_name_is_read_however_it_is_cased[b5-expected2]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_documents_typography.py::TestPaperSizes::test_the_name_is_read_however_it_is_cased[B5-expected3]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_documents_typography.py::TestPaperSizes::test_an_unknown_size_is_refused_by_name[a3]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_documents_typography.py::TestPaperSizes::test_an_unknown_size_is_refused_by_name[legal]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_documents_typography.py::TestPaperSizes::test_an_unknown_size_is_refused_by_name[]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_documents_typography.py::TestPaperSizes::test_an_unknown_size_is_refused_by_name[a4 ]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_documents_typography.py::TestWrapping::test_short_text_stays_on_one_line",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_documents_typography.py::TestWrapping::test_japanese_breaks_between_any_two_characters",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_documents_typography.py::TestWrapping::test_english_breaks_at_a_space_rather_than_mid_word",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_documents_typography.py::TestWrapping::test_nothing_is_ever_cut_to_fit",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_documents_typography.py::TestAPageKnowsWhenItIsFull::test_it_starts_a_second_page_rather_than_running_off_the_first",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_documents_typography.py::TestAPageKnowsWhenItIsFull::test_a_heading_lands_on_the_same_page_as_its_first_row",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_documents_typography.py::TestAPageKnowsWhenItIsFull::test_a_heading_with_room_for_its_row_does_not_start_a_page",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_documents_typography.py::TestKeepingClearOfSomething::test_nothing_is_reserved_by_default",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_documents_typography.py::TestKeepingClearOfSomething::test_a_reserved_box_narrows_the_lines_beside_it",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_documents_typography.py::TestKeepingClearOfSomething::test_lines_below_it_have_the_full_width_again",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_documents_typography.py::TestKeepingClearOfSomething::test_the_next_page_has_nothing_in_the_way",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_documents_typography.py::TestAContinuationHasSomethingToContinue::test_a_section_with_rows_carries_on_by_name",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_documents_typography.py::TestAContinuationHasSomethingToContinue::test_an_empty_section_leaves_no_continuation_on_the_next_page",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_documents_typography.py::TestAContinuationHasSomethingToContinue::test_an_empty_section_is_not_announced_as_carrying_on",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_documents_typography.py::TestAContinuationHasSomethingToContinue::test_a_section_starts_empty_again_after_its_heading",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_documents_typography.py::TestALineBreakTheUserTyped::test_each_paragraph_is_drawn_on_its_own",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_documents_typography.py::TestALineBreakTheUserTyped::test_a_single_line_is_unaffected",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_documents_typography.py::TestALineBreakTheUserTyped::test_a_paragraph_too_wide_for_the_page_still_wraps",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_documents_typography.py::TestALineBreakTheUserTyped::test_a_trailing_newline_does_not_draw_an_empty_line",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_documents_typography.py::TestALineBreakTheUserTyped::test_consecutive_newlines_do_not_collapse",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_documents_typography.py::TestAnEntryTallerThanThePage::test_a_description_of_two_hundred_paragraphs_is_all_drawn",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_documents_typography.py::TestAnEntryTallerThanThePage::test_none_of_it_is_drawn_below_the_bottom_margin",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_documents_typography.py::TestAnEntryTallerThanThePage::test_it_runs_onto_as_many_pages_as_it_needs",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_documents_typography.py::TestAnEntryTallerThanThePage::test_an_entry_that_fits_is_still_kept_together",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_import_graph.py::test_every_way_of_reaching_the_era_module_is_seen[import app.imports.dates]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_import_graph.py::test_every_way_of_reaching_the_era_module_is_seen[import app.imports]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_import_graph.py::test_every_way_of_reaching_the_era_module_is_seen[from app.imports.dates import year_to_era]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_import_graph.py::test_every_way_of_reaching_the_era_module_is_seen[from app.imports import dates]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_import_graph.py::test_every_way_of_reaching_the_era_module_is_seen[from app import imports]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_import_graph.py::test_every_way_of_reaching_the_era_module_is_seen[from ..imports.dates import year_to_era]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_import_graph.py::test_every_way_of_reaching_the_era_module_is_seen[from ..imports import dates]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_import_graph.py::test_every_way_of_reaching_the_era_module_is_seen[from .. import imports]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_import_graph.py::test_an_unrelated_import_is_not_reported[from datetime import date]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_import_graph.py::test_an_unrelated_import_is_not_reported[import re]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_import_graph.py::test_an_unrelated_import_is_not_reported[from app.career import models]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_import_graph.py::test_an_unrelated_import_is_not_reported[from app.documents.typography import FONT_NAME]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_import_graph.py::test_an_unrelated_import_is_not_reported[from . import typography]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_import_graph.py::test_an_unrelated_import_is_not_reported[from .typography import FONT_NAME]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_import_graph.py::test_a_relative_import_resolves_against_the_file_and_not_the_text[documents-app.documents.typography]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_import_graph.py::test_a_relative_import_resolves_against_the_file_and_not_the_text[resume-app.resume.sections]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_import_graph.py::TestAnIndirectPath::test_one_hop_away_is_still_reachable",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_import_graph.py::TestAnIndirectPath::test_two_hops_away_is_too",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_import_graph.py::TestAnIndirectPath::test_a_cycle_does_not_hang_the_walk",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_import_graph.py::TestAnIndirectPath::test_a_package_initialiser_counts",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_import_graph.py::TestAnIndirectPath::test_the_initialiser_of_the_starting_file_counts_too",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_import_graph.py::TestAnIndirectPath::test_an_unrelated_neighbour_is_not_followed_into_a_false_positive",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_import_graph.py::test_the_package_of_a_file_is_what_python_would_call_it",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_import_graph.py::test_no_fixture_module_is_left_behind",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestAPeriod::test_an_ongoing_role_reads_as_present",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestAPeriod::test_a_finished_role_reads_as_two_months",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestAPeriod::test_the_separator_is_an_en_dash",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestAPeriod::test_an_entry_with_no_dates_at_all_is_empty",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestAPeriod::test_an_entry_with_only_an_end_gives_the_end",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestPrecision::test_the_day_never_appears[1]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestPrecision::test_the_day_never_appears[9]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestPrecision::test_the_day_never_appears[15]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestPrecision::test_the_day_never_appears[28]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestPrecision::test_the_day_never_appears[31]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestPrecision::test_every_month_has_the_right_name[1-Jan]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestPrecision::test_every_month_has_the_right_name[2-Feb]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestPrecision::test_every_month_has_the_right_name[3-Mar]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestPrecision::test_every_month_has_the_right_name[4-Apr]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestPrecision::test_every_month_has_the_right_name[5-May]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestPrecision::test_every_month_has_the_right_name[6-Jun]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestPrecision::test_every_month_has_the_right_name[7-Jul]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestPrecision::test_every_month_has_the_right_name[8-Aug]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestPrecision::test_every_month_has_the_right_name[9-Sep]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestPrecision::test_every_month_has_the_right_name[10-Oct]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestPrecision::test_every_month_has_the_right_name[11-Nov]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestPrecision::test_every_month_has_the_right_name[12-Dec]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestNoEraCanAppear::test_not_in_any_month_of_a_year_that_straddles_a_changeover[1]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestNoEraCanAppear::test_not_in_any_month_of_a_year_that_straddles_a_changeover[2]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestNoEraCanAppear::test_not_in_any_month_of_a_year_that_straddles_a_changeover[3]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestNoEraCanAppear::test_not_in_any_month_of_a_year_that_straddles_a_changeover[4]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestNoEraCanAppear::test_not_in_any_month_of_a_year_that_straddles_a_changeover[5]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestNoEraCanAppear::test_not_in_any_month_of_a_year_that_straddles_a_changeover[6]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestNoEraCanAppear::test_not_in_any_month_of_a_year_that_straddles_a_changeover[7]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestNoEraCanAppear::test_not_in_any_month_of_a_year_that_straddles_a_changeover[8]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestNoEraCanAppear::test_not_in_any_month_of_a_year_that_straddles_a_changeover[9]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestNoEraCanAppear::test_not_in_any_month_of_a_year_that_straddles_a_changeover[10]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestNoEraCanAppear::test_not_in_any_month_of_a_year_that_straddles_a_changeover[11]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestNoEraCanAppear::test_not_in_any_month_of_a_year_that_straddles_a_changeover[12]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestNoEraCanAppear::test_not_for_any_year_an_era_boundary_falls_in[1988]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestNoEraCanAppear::test_not_for_any_year_an_era_boundary_falls_in[1989]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestNoEraCanAppear::test_not_for_any_year_an_era_boundary_falls_in[2018]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestNoEraCanAppear::test_not_for_any_year_an_era_boundary_falls_in[2019]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestNoEraCanAppear::test_not_for_any_year_an_era_boundary_falls_in[2024]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestNoEraCanAppear::test_the_module_holds_no_era_name_of_its_own",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestTheEraTableIsUnreachable::test_it_imports_nothing_from_the_module_holding_the_eras",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestTheEraTableIsUnreachable::test_the_era_formatter_is_still_where_the_japanese_documents_read_it",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestTheEraTableIsUnreachable::test_and_a_japanese_date_is_still_available_to_those_documents",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestWhatTheLocaleCannotChange::test_the_month_names_do_not_come_from_strftime",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_dates.py::TestWhatTheLocaleCannotChange::test_present_is_a_word_and_not_a_blank",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_readiness.py::TestWhatThisDocumentReports::test_a_career_story_is_not_among_the_fields",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_readiness.py::TestWhatThisDocumentReports::test_the_report_is_not_even_given_them",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_readiness.py::TestWhatThisDocumentReports::test_every_reported_field_is_one_that_could_be_stored",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_readiness.py::TestWhatThisDocumentReports::test_every_reported_type_can_be_named_to_the_user",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_readiness.py::TestWhatTheReportLeavesOut::test_a_stale_story_approval_is_not_reported",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_readiness.py::TestWhatTheReportLeavesOut::test_a_stale_approval_this_document_prints_is",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_readiness.py::TestWhatTheReportLeavesOut::test_an_approval_that_still_matches_is_not_reported",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestOrder::test_experience_runs_newest_first",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestOrder::test_an_ongoing_role_is_not_buried_beneath_finished_ones",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestOrder::test_an_entry_with_no_start_date_sorts_last",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestOrder::test_education_runs_newest_first_too",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestOrder::test_certifications_run_newest_first",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestWhatTheProfileHoldsAndWhatItDoesNot::test_an_employer_with_no_description_still_appears",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestWhatTheProfileHoldsAndWhatItDoesNot::test_an_ongoing_role_keeps_its_open_end",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestWhatTheProfileHoldsAndWhatItDoesNot::test_every_element_names_the_entry_behind_it",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestWhatTheProfileHoldsAndWhatItDoesNot::test_skills_can_be_left_out_by_the_user",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestWhichEnglishIsUsed::test_a_supplied_employer_name_wins",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestWhichEnglishIsUsed::test_without_one_the_name_appears_as_recorded",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestWhichEnglishIsUsed::test_a_blank_supplied_name_is_not_a_name",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestWhichEnglishIsUsed::test_an_approved_translation_is_used_for_a_job_title",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestWhichEnglishIsUsed::test_without_one_the_text_appears_as_recorded",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestWhichEnglishIsUsed::test_an_approval_for_a_different_field_is_not_borrowed",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestWhichEnglishIsUsed::test_an_approval_for_a_different_entry_is_not_borrowed",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestWhichEnglishIsUsed::test_an_approval_of_the_same_field_on_another_type_is_not_borrowed",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestWhichEnglishIsUsed::test_a_blank_approval_does_not_replace_the_source",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestWhichEnglishIsUsed::test_another_language_is_not_used_for_an_english_resume",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestWhichEnglishIsUsed::test_a_stale_approval_is_still_the_user_s_wording",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestWhichEnglishIsUsed::test_a_certification_uses_supplied_names_only",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestWhichEnglishIsUsed::test_a_certification_without_an_issuer_has_none",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestWhichEnglishIsUsed::test_an_english_issuer_survives_a_missing_japanese_one",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestNoProviderIsReached::test_building_content_opens_no_socket",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestWhatTheRendererCannotBeGiven::test_it_has_no_field_the_document_must_never_show[Contact]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestWhatTheRendererCannotBeGiven::test_it_has_no_field_the_document_must_never_show[ExperienceEntry]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestWhatTheRendererCannotBeGiven::test_it_has_no_field_the_document_must_never_show[EducationEntry]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestWhatTheRendererCannotBeGiven::test_it_has_no_field_the_document_must_never_show[SkillEntry]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestWhatTheRendererCannotBeGiven::test_it_has_no_field_the_document_must_never_show[CertificationEntry]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestWhatTheRendererCannotBeGiven::test_it_has_no_field_the_document_must_never_show[ResumeContent]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestWhatTheRendererCannotBeGiven::test_the_forbidden_set_is_not_empty",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestWhatTheRendererCannotBeGiven::test_it_is_frozen[Contact]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestWhatTheRendererCannotBeGiven::test_it_is_frozen[ExperienceEntry]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestWhatTheRendererCannotBeGiven::test_it_is_frozen[EducationEntry]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestWhatTheRendererCannotBeGiven::test_it_is_frozen[SkillEntry]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestWhatTheRendererCannotBeGiven::test_it_is_frozen[CertificationEntry]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestWhatTheRendererCannotBeGiven::test_it_is_frozen[ResumeContent]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestWhatTheRendererCannotBeGiven::test_the_projection_never_asks_for_a_japan_profile",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestTheTableIsNeverNamed::test_nothing_under_app_resume_names_it",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestTheTableIsNeverNamed::test_there_were_modules_to_read",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestTheTableIsNeverNamed::test_the_walk_finds_the_name_where_it_belongs",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestTheTableIsNeverNamed::test_an_import_is_a_mention_before_it_is_used",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestTheTableIsNeverNamed::test_the_table_named_inside_a_string_is_a_mention",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestTheTableIsNeverNamed::test_prose_about_it_is_not_a_mention",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestWhatIsReadFromTheIdentity::test_the_three_it_reads_are_there",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestWhatIsReadFromTheIdentity::test_the_four_it_does_not_read_are_not[full_name_japanese]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestWhatIsReadFromTheIdentity::test_the_four_it_does_not_read_are_not[furigana]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestWhatIsReadFromTheIdentity::test_the_four_it_does_not_read_are_not[date_of_birth]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestWhatIsReadFromTheIdentity::test_the_four_it_does_not_read_are_not[address]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_resume_sections.py::TestWhatIsReadFromTheIdentity::test_the_identity_row_offered_more_than_was_taken",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestAConfidentRendering::test_it_renders_the_text_it_was_given",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestAConfidentRendering::test_the_source_comes_back_with_it",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestAConfidentRendering::test_an_unambiguous_rendering_offers_no_alternatives",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestAConfidentRendering::test_the_fake_never_reaches_the_network",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestAnAmbiguousPhrase::test_the_choice_is_returned_rather_than_made",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestAnAmbiguousPhrase::test_every_alternative_names_at_least_two_options",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestAnAmbiguousPhrase::test_the_schema_refuses_a_single_option",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestAnAmbiguousPhrase::test_two_of_the_same_word_is_not_two_options[identical]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestAnAmbiguousPhrase::test_two_of_the_same_word_is_not_two_options[identical-with-padding]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestAnAmbiguousPhrase::test_two_of_the_same_word_is_not_two_options[one-blank]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestAnAmbiguousPhrase::test_two_of_the_same_word_is_not_two_options[both-blank]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestAnAmbiguousPhrase::test_two_of_the_same_word_is_not_two_options[blank-among-three]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestAnAmbiguousPhrase::test_two_of_the_same_word_is_not_two_options[repeat-among-three]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestAnAmbiguousPhrase::test_two_of_the_same_word_is_not_two_options[repeat-among-three-with-padding]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestAnAmbiguousPhrase::test_a_note_says_what_separates_them",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestAnAmbiguousPhrase::test_the_draft_uses_one_of_the_options_it_offers",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestAnAmbiguousPhrase::test_a_phrase_absent_from_the_source_is_not_offered",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestWhatADraftCannotCarry::test_the_schema_has_no_field_for_it[summary]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestWhatADraftCannotCarry::test_the_schema_has_no_field_for_it[seniority]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestWhatADraftCannotCarry::test_the_schema_has_no_field_for_it[headcount]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestWhatADraftCannotCarry::test_the_schema_has_no_field_for_it[team_size]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestWhatADraftCannotCarry::test_the_schema_has_no_field_for_it[outcome]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestWhatADraftCannotCarry::test_the_schema_has_no_field_for_it[impact]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestWhatADraftCannotCarry::test_the_schema_has_no_field_for_it[level]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestWhatADraftCannotCarry::test_and_an_extra_one_is_not_quietly_accepted",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestWhatADraftCannotCarry::test_the_fields_are_exactly_the_three",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestWhatADraftCannotCarry::test_but_the_rendering_itself_is_free_prose",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestWhenTheProviderFails::test_an_outage_is_an_outage",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestWhenTheProviderFails::test_an_unusable_answer_is_not_an_outage",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestWhenTheProviderFails::test_a_transient_outage_clears",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestWhenTheProviderFails::test_a_blank_rendering_is_an_answer_and_not_an_error",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestTheBoundaryItself::test_the_fake_still_satisfies_the_protocol",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestTheBoundaryItself::test_a_provider_is_handed_text_and_two_languages",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestTheEchoedSource::test_a_faithful_echo_is_returned",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestTheEchoedSource::test_a_different_passage_is_an_unusable_response",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestTheEchoedSource::test_and_so_is_a_reworded_one",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestAnAlternativeForWordsNobodyWrote::test_a_phrase_from_the_source_is_fine",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestAnAlternativeForWordsNobodyWrote::test_a_phrase_that_is_not_is_an_unusable_response",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestAnAlternativeForWordsNobodyWrote::test_one_bad_phrase_among_good_ones_is_enough",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestAnAlternativeForWordsNobodyWrote::test_a_blank_phrase_is_refused_by_the_schema[empty]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestAnAlternativeForWordsNobodyWrote::test_a_blank_phrase_is_refused_by_the_schema[spaces]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestAnAlternativeForWordsNobodyWrote::test_a_blank_phrase_is_refused_by_the_schema[newline]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_translation_drafts.py::TestAnAlternativeForWordsNobodyWrote::test_the_fake_only_offers_phrases_it_found",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[__init__.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[main.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[career/service.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[career/duplicates.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[career/snapshots.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[career/models.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[career/stories.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[career/__init__.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[career/export.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[career/schemas.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[career/deletion.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[career/router.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[career/proposals.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[career/validation.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[core/logging.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[core/__init__.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[core/text.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[core/settings.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[core/errors.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[core/identity.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[resume/service.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[resume/sections.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[resume/render.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[resume/__init__.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[resume/schemas.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[resume/router.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[resume/readiness.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[imports/queue.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[imports/service.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[imports/models.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[imports/documents.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[imports/__init__.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[imports/prompts.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[imports/schemas.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[imports/extraction.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[imports/conflicts.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[imports/dates.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[imports/router.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[imports/evidence.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[ai/fake.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[ai/provider.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[ai/__init__.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[ai/schemas.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[rirekisho/service.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[rirekisho/render.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[rirekisho/disclosure.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[rirekisho/__init__.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[rirekisho/schemas.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[rirekisho/router.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[rirekisho/readiness.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[rirekisho/rows.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[db/soft_delete.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[db/session.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[db/__init__.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[db/base.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[documents/typography.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[documents/__init__.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[documents/dates.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[shokumu/service.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[shokumu/sections.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[shokumu/render.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[shokumu/__init__.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[shokumu/summary.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[shokumu/schemas.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[shokumu/router.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[shokumu/readiness.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[translations/service.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[translations/models.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[translations/fingerprint.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[translations/__init__.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[translations/prompts.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[translations/schemas.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[translations/router.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[translations/entries.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_a_provider_sdk[translations/drafting.py]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_no_feature_module_imports_the_concrete_provider",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_the_default_provider_never_reaches_the_network",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_the_fake_satisfies_the_protocol",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_the_provider_receives_only_text",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_drafting_a_translation_also_receives_only_text",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_the_guard_sees_every_way_of_naming_the_boundary[from app.ai import get_provider]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_the_guard_sees_every_way_of_naming_the_boundary[from app.ai.provider import AIProvider]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_the_guard_sees_every_way_of_naming_the_boundary[from app import ai]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_the_guard_sees_every_way_of_naming_the_boundary[import app.ai]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_the_guard_sees_every_way_of_naming_the_boundary[import app.ai.fake]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_the_guard_sees_every_way_of_naming_the_boundary[from ..ai import get_provider]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_the_guard_sees_every_way_of_naming_the_boundary[from .. import ai]",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/unit/test_ai_boundary.py::test_generation_cannot_reach_a_model",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_excludes_personal.py::TestTheFixtureHoldsWhatItClaims::test_every_field_is_recorded_and_every_flag_is_open",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_excludes_personal.py::TestTheFixtureHoldsWhatItClaims::test_the_identity_carries_the_two_fields_this_document_must_not_print",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_excludes_personal.py::TestTheFixtureHoldsWhatItClaims::test_the_document_was_produced_and_can_be_read",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_excludes_personal.py::TestNoneOfItIsOnThePage::test_no_recorded_value_appears[\\u6c38\\u4f4f\\u8005]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_excludes_personal.py::TestNoneOfItIsOnThePage::test_no_recorded_value_appears[Philippines]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_excludes_personal.py::TestNoneOfItIsOnThePage::test_no_recorded_value_appears[\\u6280\\u8853\\u30fb\\u4eba\\u6587\\u77e5\\u8b58\\u30fb\\u56fd\\u969b\\u696d\\u52d9]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_excludes_personal.py::TestNoneOfItIsOnThePage::test_no_recorded_value_appears[2028-03-31]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_excludes_personal.py::TestNoneOfItIsOnThePage::test_no_recorded_value_appears[JLPT N2]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_excludes_personal.py::TestNoneOfItIsOnThePage::test_no_recorded_value_appears[2028]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_excludes_personal.py::TestNoneOfItIsOnThePage::test_no_recorded_value_appears[1990]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_excludes_personal.py::TestNoneOfItIsOnThePage::test_no_recorded_value_appears[\\u6771\\u4eac\\u90fd\\u5343\\u4ee3\\u7530\\u533a1-1-1]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_excludes_personal.py::TestNoneOfItIsOnThePage::test_no_recorded_value_appears[\\u5343\\u4ee3\\u7530\\u533a]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_excludes_personal.py::TestNoneOfItIsOnThePage::test_no_label_appears[\\u5728\\u7559\\u8cc7\\u683c]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_excludes_personal.py::TestNoneOfItIsOnThePage::test_no_label_appears[\\u56fd\\u7c4d]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_excludes_personal.py::TestNoneOfItIsOnThePage::test_no_label_appears[\\u30d3\\u30b6]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_excludes_personal.py::TestNoneOfItIsOnThePage::test_no_label_appears[\\u5728\\u7559\\u671f\\u9650]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_excludes_personal.py::TestNoneOfItIsOnThePage::test_no_label_appears[\\u5c31\\u52b4]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_excludes_personal.py::TestNoneOfItIsOnThePage::test_no_label_appears[\\u65e5\\u672c\\u8a9e\\u80fd\\u529b]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_excludes_personal.py::TestNoneOfItIsOnThePage::test_no_label_appears[\\u751f\\u5e74\\u6708\\u65e5]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_excludes_personal.py::TestNoneOfItIsOnThePage::test_no_label_appears[\\u73fe\\u4f4f\\u6240]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_excludes_personal.py::TestNoneOfItIsOnThePage::test_no_label_appears[\\u5199\\u771f]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_excludes_personal.py::TestNoneOfItIsOnThePage::test_no_label_appears[Nationality]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_excludes_personal.py::TestNoneOfItIsOnThePage::test_no_label_appears[Residence]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_excludes_personal.py::TestNoneOfItIsOnThePage::test_no_label_appears[Visa]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_excludes_personal.py::TestNoneOfItIsOnThePage::test_no_label_appears[Date of Birth]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_excludes_personal.py::TestNoneOfItIsOnThePage::test_no_label_appears[Photo]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_excludes_personal.py::TestNoneOfItIsOnThePage::test_no_age_can_be_read_off_the_page",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_excludes_personal.py::TestNoneOfItIsOnThePage::test_no_photograph_frame_is_drawn",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_excludes_personal.py::TestNoneOfItIsEvenFetched::test_the_projection_issues_no_query_against_japan_profile",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_excludes_personal.py::TestNoneOfItIsEvenFetched::test_the_readiness_report_does_not_either",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_excludes_personal.py::TestNoneOfItIsEvenFetched::test_the_capture_would_notice",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_excludes_personal.py::TestTheOneTimeTheTableIsNamed::test_the_japan_profile_is_not_among_the_entries_captured",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_excludes_personal.py::TestTheOneTimeTheTableIsNamed::test_generating_names_the_table_once_and_only_to_resolve_ids",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_excludes_personal.py::TestTheOneTimeTheTableIsNamed::test_the_snapshot_holds_no_japan_profile_entity",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_excludes_personal.py::TestTheOneTimeTheTableIsNamed::test_the_durable_record_carries_none_of_it_either",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_excludes_personal.py::TestTheOneTimeTheTableIsNamed::test_the_identity_is_recorded_narrowed_to_what_was_printed",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_font.py::test_an_untranslated_employer_extracts_as_the_japanese_it_was_recorded_as",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_font.py::test_the_font_is_embedded",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_font.py::test_the_resume_uses_the_shared_typographic_base",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_generate.py::TestWhatIsOnThePage::test_the_name_and_both_ways_to_reach_the_person",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_generate.py::TestWhatIsOnThePage::test_both_employers_appear",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_generate.py::TestWhatIsOnThePage::test_the_most_recent_role_comes_first",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_generate.py::TestWhatIsOnThePage::test_each_role_carries_its_title_and_period",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_generate.py::TestWhatIsOnThePage::test_education_appears",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_generate.py::TestWhatIsOnThePage::test_a_supplied_english_certification_name_is_used",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_generate.py::TestWhatIsNotOnThePage::test_no_certifications_heading_without_certifications",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_generate.py::TestWhatIsNotOnThePage::test_the_skills_section_goes_when_the_user_says_so",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_generate.py::TestWhatIsNotOnThePage::test_nothing_from_the_japan_profile_or_the_identity_beyond_contact",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_generate.py::TestDates::test_a_period_reads_the_way_an_english_resume_writes_one",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_generate.py::TestDates::test_no_era_name_appears_anywhere",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_generate.py::TestDates::test_a_japanese_interface_locale_changes_none_of_it",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_generate.py::TestDates::test_no_japanese_date_punctuation_appears_either",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_generate.py::TestWhatComesBackWithIt::test_a_snapshot_id_is_returned",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_generate.py::TestWhatComesBackWithIt::test_the_page_count_is_returned",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_generate.py::TestWhatComesBackWithIt::test_a_preview_is_the_same_document_shown_differently",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_generate.py::TestWhenItCannotBeProduced::test_a_profile_with_no_career_history_is_refused",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_generate.py::TestWhenItCannotBeProduced::test_a_profile_with_no_name_is_refused",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_generate.py::TestWhenItCannotBeProduced::test_a_missing_english_version_is_not_a_refusal",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_long_career.py::TestNothingIsLost::test_the_document_runs_to_more_than_one_page",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_long_career.py::TestNothingIsLost::test_every_role_is_in_it",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_long_career.py::TestNothingIsLost::test_the_oldest_role_is_the_one_that_would_have_been_dropped",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_long_career.py::TestNothingIsLost::test_the_page_count_matches_the_file",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_long_career.py::TestThePageItRunsOnto::test_a_carried_section_says_so_in_english",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_long_career.py::TestThePageItRunsOnto::test_and_not_in_japanese",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_proper_nouns.py::TestWhatThePageCarries::test_an_employer_with_no_english_name_appears_as_recorded",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_proper_nouns.py::TestWhatThePageCarries::test_an_employer_with_one_appears_in_english",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_proper_nouns.py::TestWhatThePageCarries::test_a_certification_and_its_issuer_appear_as_recorded",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_proper_nouns.py::TestWhatThePageCarries::test_the_unsupplied_names_stand_alone_on_their_lines",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_proper_nouns.py::TestWhatThePageCarries::test_the_oracle_reports_a_name_nobody_supplied",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_proper_nouns.py::TestWhatThePageCarries::test_the_oracle_passes_the_line_the_renderer_writes",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_proper_nouns.py::TestWhatTheReportSays::test_the_unnamed_employer_is_listed",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_proper_nouns.py::TestWhatTheReportSays::test_the_certification_contributes_both_its_names",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_proper_nouns.py::TestWhatTheReportSays::test_the_employer_whose_name_was_supplied_is_not_listed",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_proper_nouns.py::TestWhatTheReportSays::test_none_of_them_is_listed_as_needing_english",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_proper_nouns.py::TestWhatTheReportSays::test_the_report_still_says_the_document_can_be_made",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_proper_nouns.py::TestACertificationCannotBeDrafted::test_the_type_is_refused",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_proper_nouns.py::TestACertificationCannotBeDrafted::test_a_type_that_can_be_drafted_gets_past_the_same_check",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_proper_nouns.py::TestACertificationCannotBeDrafted::test_an_employer_name_is_not_a_field_that_can_be_drafted",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_readiness.py::TestWhatIsMissingBeforeAnythingIsMade::test_an_empty_profile_cannot_generate_and_says_why",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_readiness.py::TestWhatIsMissingBeforeAnythingIsMade::test_and_generation_refuses_the_same_profile",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_readiness.py::TestWhatIsMissingBeforeAnythingIsMade::test_a_profile_with_a_name_and_a_role_can_generate",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_readiness.py::TestWhatIsMissingBeforeAnythingIsMade::test_a_report_is_given_to_a_profile_that_cannot_generate_at_all",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_readiness.py::TestWhatIsMissingBeforeAnythingIsMade::test_a_caller_with_no_profile_is_a_404",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_readiness.py::TestWhatStillNeedsEnglish::test_each_japanese_field_is_named_with_its_text",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_readiness.py::TestWhatStillNeedsEnglish::test_the_entry_is_named_so_the_user_knows_which_one",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_readiness.py::TestWhatStillNeedsEnglish::test_approving_one_takes_it_off_the_list",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_readiness.py::TestWhatStillNeedsEnglish::test_a_field_already_in_english_is_not_reported",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_readiness.py::TestWhatStillNeedsEnglish::test_a_career_story_is_never_reported",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_readiness.py::TestWhatStillNeedsEnglish::test_nothing_missing_stops_the_document",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_readiness.py::TestWhichOrganisationsStillNeedAName::test_one_with_no_english_name_is_reported",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_readiness.py::TestWhichOrganisationsStillNeedAName::test_one_the_user_has_already_supplied_is_not",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_readiness.py::TestWhichOrganisationsStillNeedAName::test_a_certification_has_two_of_them",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_readiness.py::TestWhichOrganisationsStillNeedAName::test_a_name_already_in_english_is_not_reported",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_readiness.py::TestWhichOrganisationsStillNeedAName::test_a_name_is_never_in_needs_english",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_snapshot.py::TestTheRecordOfWhatWasSent::test_the_snapshot_is_labelled_for_this_document",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_snapshot.py::TestTheRecordOfWhatWasSent::test_the_identity_leads_the_entries",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_snapshot.py::TestTheRecordOfWhatWasSent::test_every_rendered_entry_is_captured",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_snapshot.py::TestTheRecordOfWhatWasSent::test_the_english_that_was_printed_is_recorded",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_snapshot.py::TestTheRecordOfWhatWasSent::test_and_it_survives_the_approval_being_edited",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_snapshot.py::TestTheRecordOfWhatWasSent::test_and_it_survives_the_entry_itself_being_edited",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_snapshot.py::TestTheRecordOfWhatWasSent::test_the_payload_is_json_a_column_will_take",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_snapshot.py::TestTheRecordOfWhatWasSent::test_nothing_withheld_reaches_the_payload",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_snapshot.py::TestTheRecordOfWhatWasSent::test_the_identity_is_captured_as_the_three_fields_the_document_uses",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_traceability.py::TestTheRecordHoldsWhatWasPrinted::test_the_record_describes_the_document_that_was_sent",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_traceability.py::TestTheRecordHoldsWhatWasPrinted::test_the_english_that_was_printed_is_still_there",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_traceability.py::TestTheRecordHoldsWhatWasPrinted::test_the_japanese_is_recorded_as_it_read_at_the_time",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_traceability.py::TestTheRecordHoldsWhatWasPrinted::test_the_edit_did_happen",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_traceability.py::TestTheRecordHoldsWhatWasPrinted::test_a_later_document_reflects_the_edit",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_traceability.py::TestTheDocumentItselfIsNotRetained::test_no_column_in_the_schema_could_hold_a_file",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_traceability.py::TestTheDocumentItselfIsNotRetained::test_the_walk_covers_this_feature_s_tables",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_traceability.py::TestTheDocumentItselfIsNotRetained::test_no_column_is_named_for_a_document",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_traceability.py::TestTheDocumentItselfIsNotRetained::test_generating_twice_adds_records_and_not_documents",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_truthfulness.py::TestItSaysExactlyThatMuch::test_the_page_is_what_the_profile_states_and_no_more",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_truthfulness.py::TestItSaysExactlyThatMuch::test_no_word_characterising_the_applicant[experienced]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_truthfulness.py::TestItSaysExactlyThatMuch::test_no_word_characterising_the_applicant[skilled]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_truthfulness.py::TestItSaysExactlyThatMuch::test_no_word_characterising_the_applicant[motivated]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_truthfulness.py::TestItSaysExactlyThatMuch::test_no_word_characterising_the_applicant[dedicated]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_truthfulness.py::TestItSaysExactlyThatMuch::test_no_word_characterising_the_applicant[proven]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_truthfulness.py::TestItSaysExactlyThatMuch::test_no_word_characterising_the_applicant[passionate]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_truthfulness.py::TestItSaysExactlyThatMuch::test_no_word_characterising_the_applicant[results-driven]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_truthfulness.py::TestItSaysExactlyThatMuch::test_no_word_characterising_the_applicant[senior]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_truthfulness.py::TestItSaysExactlyThatMuch::test_no_word_characterising_the_applicant[junior]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_truthfulness.py::TestItSaysExactlyThatMuch::test_no_word_characterising_the_applicant[lead]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_truthfulness.py::TestItSaysExactlyThatMuch::test_no_word_characterising_the_applicant[expert]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_truthfulness.py::TestItSaysExactlyThatMuch::test_no_word_characterising_the_applicant[responsible for]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_truthfulness.py::TestItSaysExactlyThatMuch::test_no_word_characterising_the_applicant[summary]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_truthfulness.py::TestItSaysExactlyThatMuch::test_no_word_characterising_the_applicant[objective]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_truthfulness.py::TestItSaysExactlyThatMuch::test_no_word_characterising_the_applicant[profile]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_truthfulness.py::TestItSaysExactlyThatMuch::test_no_heading_stands_over_nothing",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_truthfulness.py::TestItSaysExactlyThatMuch::test_the_period_is_the_one_recorded",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_truthfulness.py::TestNoModelCanBeReached::test_the_approved_english_is_printed_without_asking_for_any",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_truthfulness.py::TestNoModelCanBeReached::test_a_resume_still_generates",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_truthfulness.py::TestNoModelCanBeReached::test_the_untranslated_text_appears_as_recorded",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_truthfulness.py::TestNoModelCanBeReached::test_readiness_answers_too",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_truthfulness.py::TestNoModelCanBeReached::test_the_trap_is_armed",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_truthfulness.py::TestNoModelCanBeReached::test_the_list_of_bindings_is_the_whole_list",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_flow.py::TestTheEnglishGoesWithTheEntry::test_a_work_experience",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_flow.py::TestTheEnglishGoesWithTheEntry::test_an_education_entry",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_flow.py::TestTheEnglishGoesWithTheEntry::test_a_skill",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_flow.py::TestTheEnglishGoesWithTheEntry::test_a_career_story",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_flow.py::TestWhatIsLeftAlone::test_another_entry_keeps_its_english",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_flow.py::TestWhatIsLeftAlone::test_a_story_outlives_the_employer_and_so_does_its_english",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_flow.py::TestWhatIsLeftAlone::test_another_profile_is_never_reached",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_flow.py::TestADraftIsOfferedAndNeverPlaced::test_the_draft_comes_back_with_its_source_beside_it",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_flow.py::TestADraftIsOfferedAndNeverPlaced::test_asking_for_one_stores_nothing",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_flow.py::TestADraftIsOfferedAndNeverPlaced::test_a_field_already_in_english_is_refused",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_flow.py::TestADraftIsOfferedAndNeverPlaced::test_an_empty_field_is_refused",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_flow.py::TestADraftIsOfferedAndNeverPlaced::test_the_connection_is_not_held_while_the_model_is_called",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_flow.py::TestADraftIsOfferedAndNeverPlaced::test_another_profile_is_a_404",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_flow.py::TestTheAlternativesAreSurfaced::test_the_ambiguous_phrase_is_named",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_flow.py::TestTheAlternativesAreSurfaced::test_it_carries_more_than_one_reading",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_flow.py::TestTheAlternativesAreSurfaced::test_the_draft_uses_one_of_the_readings_it_offers",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_flow.py::TestTheAlternativesAreSurfaced::test_an_unambiguous_title_offers_nothing_to_choose",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_flow.py::TestApprovedOnceAndReusedThereafter::test_the_approval_is_stored_and_read_back",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_flow.py::TestApprovedOnceAndReusedThereafter::test_approving_again_replaces_rather_than_accumulates",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_flow.py::TestApprovedOnceAndReusedThereafter::test_the_users_wording_reaches_the_document_and_the_drafts_does_not",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_flow.py::TestApprovedOnceAndReusedThereafter::test_the_spacing_the_user_typed_is_kept",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_flow.py::TestAnApprovedBlankIsNotAnEnglishVersion::test_it_is_refused[]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_flow.py::TestAnApprovedBlankIsNotAnEnglishVersion::test_it_is_refused[   ]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_flow.py::TestAnApprovedBlankIsNotAnEnglishVersion::test_it_is_refused[\\n]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_flow.py::TestAnApprovedBlankIsNotAnEnglishVersion::test_it_is_refused[\\t ]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_flow.py::TestAnApprovedBlankIsNotAnEnglishVersion::test_nothing_is_stored_by_the_refusal",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_flow.py::TestAnApprovedBlankIsNotAnEnglishVersion::test_a_previous_approval_survives_a_refused_one",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_flow.py::TestRemovingAnApproval::test_the_entry_reverts_to_having_none",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_flow.py::TestRemovingAnApproval::test_another_profiles_approval_is_not_found",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_flow.py::TestAFieldTheEntryDoesNotHave::test_approving_one_is_refused[employer_name]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_flow.py::TestAFieldTheEntryDoesNotHave::test_approving_one_is_refused[challenge]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_flow.py::TestAFieldTheEntryDoesNotHave::test_approving_one_is_refused[nonsense]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_flow.py::TestAFieldTheEntryDoesNotHave::test_the_fields_it_does_have_are_named",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_flow.py::TestAFieldTheEntryDoesNotHave::test_an_employer_name_is_not_one_of_them",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_staleness.py::TestWhenTheSourceChanges::test_the_approval_is_reported_stale_with_the_new_source",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_staleness.py::TestWhenTheSourceChanges::test_it_is_still_stored",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_staleness.py::TestWhenTheSourceChanges::test_the_document_is_still_produced_and_carries_it",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_staleness.py::TestWhenTheSourceChanges::test_the_report_still_says_the_document_can_be_made",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_staleness.py::TestWhenTheSourceChanges::test_it_is_not_asked_for_again",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_staleness.py::TestAnApprovalThisDocumentDoesNotPrint::test_a_stale_story_is_not_reported_here",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_staleness.py::TestAnApprovalThisDocumentDoesNotPrint::test_but_it_is_still_stored",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_staleness.py::TestWhenTheSourceDoesNotChange::test_nothing_is_reported",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_staleness.py::TestWhenTheSourceDoesNotChange::test_an_unrelated_edit_leaves_it_alone",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_staleness.py::TestWhenTheSourceDoesNotChange::test_editing_back_to_the_original_is_not_a_change",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_translation_staleness.py::TestWhenTheSourceDoesNotChange::test_re_approving_clears_it",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_document_agreement.py::TestTheResumeAgreesWithTheRirekisho::test_every_employer_is_on_both",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_document_agreement.py::TestTheResumeAgreesWithTheRirekisho::test_each_employer_keeps_its_own_period",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_document_agreement.py::TestTheResumeAgreesWithTheRirekisho::test_a_period_belonging_to_another_employer_is_not_on_this_one",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_document_agreement.py::TestTheResumeAgreesWithTheRirekisho::test_an_ongoing_role_is_open_on_both",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_document_agreement.py::TestTheResumeAgreesWithTheRirekisho::test_a_finished_role_is_closed_on_both",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_document_agreement.py::TestWhatIsAllowedToDiffer::test_the_resume_carries_the_english_the_user_approved",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_document_agreement.py::TestWhatIsAllowedToDiffer::test_and_the_periods_still_agree",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/contract/test_resume.py::TestDocumentedResponses::test_the_success_media_type_is_the_one_documented",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/contract/test_resume.py::TestDocumentedResponses::test_every_documented_header_is_sent",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/contract/test_resume.py::TestDocumentedResponses::test_the_page_count_is_the_integer_it_is_documented_as",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/contract/test_resume.py::TestDocumentedResponses::test_the_snapshot_id_is_the_uuid_it_is_documented_as",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/contract/test_resume.py::TestDocumentedResponses::test_the_disposition_is_attachment_unless_previewing",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/contract/test_resume.py::TestDocumentedResponses::test_and_inline_when_previewing",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/contract/test_resume.py::TestDocumentedResponses::test_a_profile_that_cannot_produce_one_gets_the_documented_422",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/contract/test_resume.py::TestDocumentedResponses::test_no_profile_at_all_gets_the_documented_404",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/contract/test_resume.py::TestDocumentedRequest::test_the_body_is_optional_as_documented",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/contract/test_resume.py::TestDocumentedRequest::test_every_documented_paper_size_is_accepted",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/contract/test_resume.py::TestDocumentedRequest::test_the_documented_default_paper_size_is_what_a_client_gets",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/contract/test_resume.py::TestDocumentedRequest::test_an_undocumented_paper_size_is_refused",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/contract/test_resume.py::TestDocumentedRequest::test_include_skills_defaults_as_documented",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/contract/test_resume.py::TestHeadersReachTheBrowser::test_the_documented_headers_are_exposed_to_a_cross_origin_caller",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/contract/test_resume.py::TestTheRouteIsNoLongerDeferred::test_it_is_served",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/contract/test_resume.py::TestTheRouteIsNoLongerDeferred::test_the_readiness_route_is_still_honestly_deferred",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/contract/test_translations.py::TestEveryDocumentedStatusActuallyHappens::test_the_documented_set_is_the_one_these_tests_cover",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/contract/test_translations.py::TestEveryDocumentedStatusActuallyHappens::test_approving_returns_200",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/contract/test_translations.py::TestEveryDocumentedStatusActuallyHappens::test_a_blank_approval_returns_422",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/contract/test_translations.py::TestEveryDocumentedStatusActuallyHappens::test_an_entry_on_no_profile_returns_404",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/contract/test_translations.py::TestEveryDocumentedStatusActuallyHappens::test_listing_without_a_profile_returns_404",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/contract/test_translations.py::TestEveryDocumentedStatusActuallyHappens::test_an_unauthorised_caller_returns_401",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/contract/test_translations.py::TestEveryDocumentedStatusActuallyHappens::test_deleting_returns_204_and_no_body",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/contract/test_translations.py::TestEveryDocumentedStatusActuallyHappens::test_deleting_something_that_is_not_there_returns_404",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/contract/test_translations.py::TestEveryDocumentedStatusActuallyHappens::test_drafting_returns_200",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/contract/test_translations.py::TestEveryDocumentedStatusActuallyHappens::test_drafting_what_is_already_english_returns_422",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/contract/test_translations.py::TestTheTwoWaysDraftingFails::test_an_unreachable_service_is_503",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/contract/test_translations.py::TestTheTwoWaysDraftingFails::test_an_unusable_answer_is_502",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/contract/test_translations.py::TestTheTwoWaysDraftingFails::test_the_documented_error_shape_comes_back[unavailable-503]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/contract/test_translations.py::TestTheTwoWaysDraftingFails::test_the_documented_error_shape_comes_back[invalid-502]",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/contract/test_translations.py::TestTheTwoWaysDraftingFails::test_a_momentary_outage_is_retried_rather_than_reported",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/contract/test_translations.py::TestWhatTheListRouteIsDocumentedToTake::test_the_stale_filter_is_a_documented_parameter",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": false
+    },
+    {
+      "nodeid": "apps/api/tests/contract/test_translations.py::TestWhatTheListRouteIsDocumentedToTake::test_it_narrows_the_list",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/contract/test_response_schemas.py::TestTranslations::test_a_draft",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/contract/test_response_schemas.py::TestTranslations::test_an_approval",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/contract/test_response_schemas.py::TestTranslations::test_the_stored_list_with_a_stale_approval_in_it",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/contract/test_response_schemas.py::TestTranslations::test_listing_without_a_profile",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/contract/test_response_schemas.py::TestTranslations::test_approving_against_an_entry_that_is_not_there",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/contract/test_response_schemas.py::TestTranslations::test_the_readiness_report",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/contract/test_response_schemas.py::TestTranslations::test_the_readiness_report_without_a_profile",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/contract/test_response_schemas.py::TestTranslations::test_a_blank_approval",
+      "mutation_audit": "pending",
+      "database_fixture_in_closure": true
+    }
+  ]
+}
