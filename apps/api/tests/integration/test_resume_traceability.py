@@ -229,10 +229,9 @@ class TestTheRecordHoldsWhatWasPrinted:
 class TestTheDocumentItselfIsNotRetained:
     """Scenario 20, FR-005.
 
-    Asserted against the schema rather than against a count of rows. A count
-    shows only that today's code stores nothing; no column that could hold a
-    file means no later change stores one without a migration to argue about
-    in review.
+    Schema checks complement the runtime payload assertions. A row count
+    alone cannot establish non-retention. Binary-column and column-name checks
+    are schema signals; JSON/text columns can still hold encoded files.
 
     `test_nothing_in_the_schema_can_hold_a_generated_document` in feature 003
     walks `Base.metadata` and so already covers this feature's tables. Stated
@@ -293,9 +292,18 @@ class TestTheDocumentItselfIsNotRetained:
     def test_generating_twice_adds_records_and_not_documents(
         self, client, auth_headers, session, sent
     ):
-        """The runtime half, kept because the schema half cannot see a file
-        written to disk or stashed in a JSON column."""
-        from app.career.models import EntrySnapshot
+        """Check the fixture's payload sections and common PDF encodings.
+
+        This does not inspect disk writes or prove that arbitrary encodings
+        cannot be hidden inside existing fields.
+        """
+        from app.career.models import EntrySnapshot, Identity
+
+        profile, entry = sent
+        identity = session.scalars(
+            select(Identity).where(Identity.profile_id == profile.id)
+        ).one()
+        expected_keys = {str(identity.id), str(entry.id), "rendered"}
 
         first = _generate(client, auth_headers)
         second = _generate(client, auth_headers)
@@ -306,8 +314,8 @@ class TestTheDocumentItselfIsNotRetained:
         # mean the session could not see what the route wrote.
         assert len(rows) == 2
         for row in rows:
+            assert set(row.payload) == expected_keys
             written = str(row.payload)
             assert "%PDF" not in written
-            # A file put into a JSON column would arrive base64-encoded,
-            # where the header this checks for does not appear at all.
+            # Base64 encoding hides the raw header; check that prefix too.
             assert "JVBERi" not in written

@@ -1,12 +1,12 @@
 {
-  "checkpoint": "2026-12-24",
+  "checkpoint": "2026-12-25",
   "scope": "Explicit feature-005 modules and selected shared guards; not a proof of the entire T066 scope",
   "collection_only": true,
   "database_classification": "Static engine fixture dependency; not an execution result",
   "counts": {
     "collected": 523,
-    "audit_recorded": 313,
-    "audit_pending": 210,
+    "audit_recorded": 319,
+    "audit_pending": 204,
     "database_fixture": 219
   },
   "tests": [
@@ -1997,27 +1997,27 @@
     },
     {
       "nodeid": "apps/api/tests/integration/test_resume_traceability.py::TestTheRecordHoldsWhatWasPrinted::test_the_record_describes_the_document_that_was_sent",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/integration/test_resume_traceability.py::TestTheRecordHoldsWhatWasPrinted::test_the_english_that_was_printed_is_still_there",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/integration/test_resume_traceability.py::TestTheRecordHoldsWhatWasPrinted::test_the_japanese_is_recorded_as_it_read_at_the_time",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/integration/test_resume_traceability.py::TestTheRecordHoldsWhatWasPrinted::test_the_edit_did_happen",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/integration/test_resume_traceability.py::TestTheRecordHoldsWhatWasPrinted::test_a_later_document_reflects_the_edit",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
@@ -2037,7 +2037,7 @@
     },
     {
       "nodeid": "apps/api/tests/integration/test_resume_traceability.py::TestTheDocumentItselfIsNotRetained::test_generating_twice_adds_records_and_not_documents",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
