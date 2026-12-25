@@ -1,0 +1,65 @@
+{
+  "checkpoint": "2026-12-25",
+  "scope": "All nine traceability cases including prior three schema guards; no complete disk/arbitrary-encoding proof",
+  "collected_case_count": 9,
+  "restored_module_passed": 9,
+  "pre_fix_hex_retention_probe": "existing runtime test passed with actual PDF retained as hex under archive",
+  "mutations": [
+    {
+      "mutation": "introduce a binary document column",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_traceability.py::TestTheDocumentItselfIsNotRetained::test_no_column_in_the_schema_could_hold_a_file",
+        "apps/api/tests/integration/test_resume_traceability.py::TestTheDocumentItselfIsNotRetained::test_no_column_is_named_for_a_document"
+      ]
+    },
+    {
+      "mutation": "omit expected snapshot registration",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_traceability.py::TestTheDocumentItselfIsNotRetained::test_the_walk_covers_this_feature_s_tables"
+      ]
+    },
+    {
+      "mutation": "snapshot rendered title disagrees with sent PDF",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_traceability.py::TestTheRecordHoldsWhatWasPrinted::test_the_record_describes_the_document_that_was_sent",
+        "apps/api/tests/integration/test_resume_traceability.py::TestTheRecordHoldsWhatWasPrinted::test_the_english_that_was_printed_is_still_there"
+      ],
+      "scope": "production source mutation"
+    },
+    {
+      "mutation": "historic Japanese entry refreshed from edited row",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_traceability.py::TestTheRecordHoldsWhatWasPrinted::test_the_japanese_is_recorded_as_it_read_at_the_time"
+      ],
+      "scope": "production source mutation"
+    },
+    {
+      "mutation": "positive control fixture leaves original title unchanged",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_traceability.py::TestTheRecordHoldsWhatWasPrinted::test_the_edit_did_happen"
+      ],
+      "scope": "test fixture control"
+    },
+    {
+      "mutation": "next PDF reuses stale original description",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_traceability.py::TestTheRecordHoldsWhatWasPrinted::test_a_later_document_reflects_the_edit"
+      ],
+      "scope": "production source mutation"
+    },
+    {
+      "mutation": "actual PDF stored as hex in extra JSON section",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_traceability.py::TestTheDocumentItselfIsNotRetained::test_generating_twice_adds_records_and_not_documents"
+      ],
+      "scope": "production source mutation"
+    }
+  ]
+}

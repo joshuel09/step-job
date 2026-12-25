@@ -1,11 +1,12 @@
 # T066 — partial regression audit
 
-Current checkpoint (2026-12-24): **313 audited / 210 pending / 523 selected**.
-Seven unit modules (294 cases), schema retention checks (3), non-database
-controls (7), and the full snapshot module (9) have recorded mutation failures.
+Current checkpoint (2026-12-25): **319 audited / 204 pending / 523 selected**.
+Seven unit modules (294 cases), non-database controls (7), the full snapshot
+module (9), and the full traceability module (9) have recorded mutation failures.
 This explicit inventory does not establish all of T066's scope. T066 stays open.
 
-Publication increment: [#207](https://github.com/joshuel09/step-job/issues/207).
+Current publication increment: [#209](https://github.com/joshuel09/step-job/issues/209).
+Previous increment #207 merged in PR #208.
 Parent audit: [#203](https://github.com/joshuel09/step-job/issues/203).
 Dated checkpoints below preserve historical findings and earlier limitations;
 Git, Obsidian, Chromium, and local PostgreSQL are now available. Older unit
@@ -388,3 +389,30 @@ Exact IDs: [test-audit-snapshot-evidence.json](./test-audit-snapshot-evidence.js
 The selected inventory now records 313 audited and 210 pending cases out of
 523. These checkpoints do not establish the complete scope of T066, which
 remains unchecked. Earlier environment restrictions are resolved.
+
+
+## Traceability module completed — 2026-12-25
+
+The runtime non-retention test passed while an injected fault retained the
+actual generated PDF as hex under an extra `archive` key. The former raw/base64
+signature checks did not see that encoding. The test now requires the fixture's
+exact payload sections: its known identity ID, work-entry ID, and `rendered`.
+Those expectations come from the fixture, not from the snapshot's own ID list.
+The same hex-storage mutation now causes an assertion failure.
+
+The documentation now states the guard's actual limits: it does not inspect
+disk writes or prove that arbitrary encodings cannot be hidden inside existing
+fields. No production PDF retention was observed; the defect was in the guard.
+
+All nine traceability cases have recorded mutation failures. Six new cases
+cover disagreement with the sent PDF, preserved approved English, frozen
+Japanese entry copies, the fixture-edit positive control, changes reaching the
+next PDF, and retained PDF bytes. The fixture control deliberately changes the
+test fixture; other new mutations change production source. Every change was
+restored byte-for-byte; the restored module passed nine tests.
+
+Exact evidence:
+[test-audit-traceability-evidence.json](./test-audit-traceability-evidence.json).
+The selected inventory now has 319 audited and 204 pending cases out of 523.
+Full T066 stays open. This publication increment is tracked in
+[#209](https://github.com/joshuel09/step-job/issues/209).
