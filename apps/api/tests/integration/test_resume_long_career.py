@@ -20,6 +20,11 @@ from pypdf import PdfReader
 
 PATH = "/api/v1/profile/documents/resume"
 ROLES = 24
+DESCRIPTION = (
+    "Built and maintained the billing service, and the "
+    "reporting that sat on top of it, for a team that grew "
+    "over the period."
+)
 
 
 @pytest.fixture
@@ -47,11 +52,7 @@ def long_career(session, user_id):
                 job_title=f"Engineer Grade {number:02d}",
                 started_on=date(1990 + number, 4, 1),
                 ended_on=date(1991 + number, 3, 31),
-                description=(
-                    "Built and maintained the billing service, and the "
-                    "reporting that sat on top of it, for a team that grew "
-                    "over the period."
-                ),
+                description=f"Role {number:02d}: {DESCRIPTION}",
                 source_language=models.Locale.en,
             )
         )
@@ -83,6 +84,14 @@ class TestNothingIsLost:
         missing = [n for n in range(ROLES) if f"Employer {n:02d} Limited" not in text]
 
         assert not missing, f"roles dropped: {missing}"
+
+    def test_every_description_is_complete(self, document):
+        text = _text(document.content)
+        for number in range(ROLES):
+            expected = f"Role {number:02d}: {DESCRIPTION}"
+            assert text.count(expected) == 1, (
+                f"description missing, truncated or duplicated: {number}"
+            )
 
     def test_the_oldest_role_is_the_one_that_would_have_been_dropped(self, document):
         """Named separately because it is the one a renderer that gave up

@@ -1,12 +1,13 @@
 # T066 — partial regression audit
 
-Current checkpoint (2026-12-25): **319 audited / 204 pending / 523 selected**.
+Current checkpoint (2026-12-26): **326 audited / 198 pending / 524 selected**.
 Seven unit modules (294 cases), non-database controls (7), the full snapshot
-module (9), and the full traceability module (9) have recorded mutation failures.
+module (9), the full traceability module (9), and the full long-career module
+(7, including one new description guard) have recorded mutation failures.
 This explicit inventory does not establish all of T066's scope. T066 stays open.
 
-Current publication increment: [#209](https://github.com/joshuel09/step-job/issues/209).
-Previous increment #207 merged in PR #208.
+Current publication increment: [#211](https://github.com/joshuel09/step-job/issues/211).
+Previous increments #207 and #209 merged in PRs #208 and #210.
 Parent audit: [#203](https://github.com/joshuel09/step-job/issues/203).
 Dated checkpoints below preserve historical findings and earlier limitations;
 Git, Obsidian, Chromium, and local PostgreSQL are now available. Older unit
@@ -416,3 +417,26 @@ Exact evidence:
 The selected inventory now has 319 audited and 204 pending cases out of 523.
 Full T066 stays open. This publication increment is tracked in
 [#209](https://github.com/joshuel09/step-job/issues/209).
+
+
+## Long-career module completed — 2026-12-26
+
+All six original long-career cases passed when an injected renderer fault
+omitted every role description. They checked employers and pagination, not
+whether descriptions survived. Each fixture description now carries a unique
+role marker, and a new assertion requires every complete marked description
+exactly once after PDF whitespace normalization. The guard detects omission,
+truncation, and duplication. This is a regression-test gap; no production
+renderer omission was observed. It does not assert every possible layout or
+role-to-description association after arbitrary reordering.
+
+All seven current cases have observed mutation failures: reducing the document
+to one role, dropping the oldest role, incorrect page counts, wrong English or
+Japanese continuation labels, and lost/shortened/duplicated descriptions.
+Source was restored byte-for-byte after each injection; the restored module
+passed seven tests. Exact IDs and faults:
+[test-audit-long-career-evidence.json](./test-audit-long-career-evidence.json).
+
+The new case expands the selected inventory from 523 to 524: six previously
+pending cases plus one new case are verified, leaving **326 audited and 198
+pending**. This remains a partial T066 audit.
