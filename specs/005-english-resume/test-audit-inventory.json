@@ -1,13 +1,13 @@
 {
-  "checkpoint": "2026-12-25",
+  "checkpoint": "2026-12-26",
   "scope": "Explicit feature-005 modules and selected shared guards; not a proof of the entire T066 scope",
   "collection_only": true,
   "database_classification": "Static engine fixture dependency; not an execution result",
   "counts": {
-    "collected": 523,
-    "audit_recorded": 319,
-    "audit_pending": 204,
-    "database_fixture": 219
+    "collected": 524,
+    "audit_recorded": 326,
+    "audit_pending": 198,
+    "database_fixture": 220
   },
   "tests": [
     {
@@ -1772,32 +1772,37 @@
     },
     {
       "nodeid": "apps/api/tests/integration/test_resume_long_career.py::TestNothingIsLost::test_the_document_runs_to_more_than_one_page",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/integration/test_resume_long_career.py::TestNothingIsLost::test_every_role_is_in_it",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
+      "database_fixture_in_closure": true
+    },
+    {
+      "nodeid": "apps/api/tests/integration/test_resume_long_career.py::TestNothingIsLost::test_every_description_is_complete",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/integration/test_resume_long_career.py::TestNothingIsLost::test_the_oldest_role_is_the_one_that_would_have_been_dropped",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/integration/test_resume_long_career.py::TestNothingIsLost::test_the_page_count_matches_the_file",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/integration/test_resume_long_career.py::TestThePageItRunsOnto::test_a_carried_section_says_so_in_english",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/integration/test_resume_long_career.py::TestThePageItRunsOnto::test_and_not_in_japanese",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {

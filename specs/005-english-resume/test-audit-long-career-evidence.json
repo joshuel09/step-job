@@ -1,0 +1,66 @@
+{
+  "checkpoint": "2026-12-26",
+  "scope": "All seven long-career cases, including the new complete-description guard",
+  "collected_case_count": 7,
+  "restored_module_passed": 7,
+  "pre_fix_probe": "all six original cases passed with every description omitted",
+  "mutations": [
+    {
+      "mutation": "render only one role",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_long_career.py::TestNothingIsLost::test_the_document_runs_to_more_than_one_page"
+      ]
+    },
+    {
+      "mutation": "drop oldest role",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_long_career.py::TestNothingIsLost::test_every_role_is_in_it",
+        "apps/api/tests/integration/test_resume_long_career.py::TestNothingIsLost::test_the_oldest_role_is_the_one_that_would_have_been_dropped"
+      ]
+    },
+    {
+      "mutation": "misreport page count",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_long_career.py::TestNothingIsLost::test_the_page_count_matches_the_file"
+      ]
+    },
+    {
+      "mutation": "wrong English continuation label",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_long_career.py::TestThePageItRunsOnto::test_a_carried_section_says_so_in_english"
+      ]
+    },
+    {
+      "mutation": "Japanese continuation in English resume",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_long_career.py::TestThePageItRunsOnto::test_and_not_in_japanese"
+      ]
+    },
+    {
+      "mutation": "omit descriptions",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_long_career.py::TestNothingIsLost::test_every_description_is_complete"
+      ]
+    },
+    {
+      "mutation": "truncate descriptions",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_long_career.py::TestNothingIsLost::test_every_description_is_complete"
+      ]
+    },
+    {
+      "mutation": "duplicate descriptions",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_long_career.py::TestNothingIsLost::test_every_description_is_complete"
+      ]
+    }
+  ]
+}
