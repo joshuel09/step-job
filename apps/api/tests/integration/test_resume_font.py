@@ -38,12 +38,26 @@ def test_an_untranslated_employer_extracts_as_the_japanese_it_was_recorded_as(
 
 
 def test_the_font_is_embedded(client, auth_headers, resume_profile):
-    """`/FontFile2` is the embedded TrueType programme itself.
+    """Inspect the referenced CJK font programme, not a token in PDF bytes.
 
-    Without it the glyphs are the reader's to find, and a machine without a
-    Japanese font has none.
+    Text extraction and metadata can survive an empty font stream. This
+    checks that each shared CJK resource has data; it does not rasterize glyphs.
     """
-    assert b"/FontFile2" in _pdf(client, auth_headers)
+    from app.documents.typography import FONT_NAME
+
+    fonts = [
+        font.get_object()
+        for page in PdfReader(io.BytesIO(_pdf(client, auth_headers))).pages
+        for font in (page["/Resources"]["/Font"] or {}).values()
+        if FONT_NAME in str(font.get("/BaseFont", ""))
+    ]
+    assert fonts, "the shared CJK font is missing"
+    for font in fonts:
+        descriptor = font.get("/FontDescriptor")
+        assert descriptor is not None, "the CJK font has no descriptor"
+        programme = descriptor.get_object().get("/FontFile2")
+        assert programme is not None, "the CJK font has no embedded programme"
+        assert programme.get_object().get_data(), "the embedded CJK font programme is empty"
 
 
 def test_the_resume_uses_the_shared_typographic_base(client, auth_headers, resume_profile):

@@ -1,0 +1,45 @@
+{
+  "checkpoint": "2026-12-27",
+  "scope": "All three resume font cases; stream presence is not rasterized glyph verification",
+  "collected_case_count": 3,
+  "restored_module_passed": 3,
+  "pre_fix_probe": "all three original tests passed with empty referenced FontFile2 streams",
+  "mutations": [
+    {
+      "mutation": "replace recorded Japanese employer with invented English",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_font.py::test_an_untranslated_employer_extracts_as_the_japanese_it_was_recorded_as"
+      ]
+    },
+    {
+      "mutation": "empty referenced embedded font programs",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_font.py::test_the_font_is_embedded"
+      ]
+    },
+    {
+      "mutation": "remove embedded program references",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_font.py::test_the_font_is_embedded"
+      ]
+    },
+    {
+      "mutation": "remove font descriptors",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_font.py::test_the_font_is_embedded"
+      ]
+    },
+    {
+      "mutation": "draw with Helvetica instead of shared CJK font",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_font.py::test_the_font_is_embedded",
+        "apps/api/tests/integration/test_resume_font.py::test_the_resume_uses_the_shared_typographic_base"
+      ]
+    }
+  ]
+}

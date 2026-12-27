@@ -1,13 +1,13 @@
 # T066 — partial regression audit
 
-Current checkpoint (2026-12-26): **326 audited / 198 pending / 524 selected**.
+Current checkpoint (2026-12-27): **329 audited / 195 pending / 524 selected**.
 Seven unit modules (294 cases), non-database controls (7), the full snapshot
-module (9), the full traceability module (9), and the full long-career module
-(7, including one new description guard) have recorded mutation failures.
+module (9), the full traceability module (9), the full long-career module
+(7), and the full font module (3) have recorded mutation failures.
 This explicit inventory does not establish all of T066's scope. T066 stays open.
 
-Current publication increment: [#211](https://github.com/joshuel09/step-job/issues/211).
-Previous increments #207 and #209 merged in PRs #208 and #210.
+Current publication increment: [#213](https://github.com/joshuel09/step-job/issues/213).
+Previous increments #207, #209, and #211 merged in PRs #208, #210, and #212.
 Parent audit: [#203](https://github.com/joshuel09/step-job/issues/203).
 Dated checkpoints below preserve historical findings and earlier limitations;
 Git, Obsidian, Chromium, and local PostgreSQL are now available. Older unit
@@ -440,3 +440,27 @@ passed seven tests. Exact IDs and faults:
 The new case expands the selected inventory from 523 to 524: six previously
 pending cases plus one new case are verified, leaving **326 audited and 198
 pending**. This remains a partial T066 audit.
+
+
+## Font module completed — 2026-12-27
+
+All three original font tests passed when a temporary renderer fault replaced
+the referenced embedded TrueType programmes with empty streams. The PDF still
+contained `/FontFile2`, its font resource names, and its text extraction map.
+The original byte-token assertion therefore did not establish embedded data.
+
+The embedding guard now selects the shared CJK font resources, requires their
+font descriptors and embedded programme references, and reads nonempty stream
+data. Missing CJK resources, descriptors, programme references, and empty
+streams all fail. This is a regression-test defect; no production empty font
+was observed. The guard does not rasterize glyphs or establish that arbitrary
+nonempty font data is valid.
+
+All three font cases have observed mutation failures: changing the recorded
+Japanese employer, clearing/removing font programmes/descriptors, and drawing
+with Helvetica instead of the shared CJK font. Every source mutation was
+restored byte-for-byte; the restored module passed three tests. Exact evidence:
+[test-audit-font-evidence.json](./test-audit-font-evidence.json).
+
+The selected inventory now has **329 audited / 195 pending / 524 collected**.
+Full T066 remains open.
