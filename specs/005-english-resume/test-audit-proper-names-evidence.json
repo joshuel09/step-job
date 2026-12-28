@@ -1,0 +1,115 @@
+{
+  "checkpoint": "2026-12-28",
+  "scope": "All 15 proper-name cases including two previously audited oracle controls; whole-page expectation is for this fixed fixture",
+  "collected_case_count": 15,
+  "restored_module_passed": 15,
+  "pre_fix_probe": "all 14 original cases passed with invented English names added on separate lines",
+  "prior_oracle_controls": "test-audit-controls-evidence.json",
+  "mutations": [
+    {
+      "mutation": "oracle discards an invented name",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_proper_nouns.py::TestWhatThePageCarries::test_the_oracle_reports_a_name_nobody_supplied"
+      ]
+    },
+    {
+      "mutation": "oracle retains document separators",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_proper_nouns.py::TestWhatThePageCarries::test_the_oracle_passes_the_line_the_renderer_writes"
+      ]
+    },
+    {
+      "mutation": "invent employer names on separate lines",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_proper_nouns.py::TestWhatThePageCarries::test_no_invented_name_is_inserted_elsewhere_on_the_page"
+      ]
+    },
+    {
+      "mutation": "invent unsupplied fallback names",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_proper_nouns.py::TestWhatThePageCarries::test_an_employer_with_no_english_name_appears_as_recorded"
+      ]
+    },
+    {
+      "mutation": "ignore supplied English names",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_proper_nouns.py::TestWhatThePageCarries::test_an_employer_with_one_appears_in_english"
+      ]
+    },
+    {
+      "mutation": "omit certification issuer",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_proper_nouns.py::TestWhatThePageCarries::test_a_certification_and_its_issuer_appear_as_recorded"
+      ]
+    },
+    {
+      "mutation": "append invented names on recorded-name lines",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_proper_nouns.py::TestWhatThePageCarries::test_the_unsupplied_names_stand_alone_on_their_lines"
+      ]
+    },
+    {
+      "mutation": "omit unnamed employers from readiness",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_proper_nouns.py::TestWhatTheReportSays::test_the_unnamed_employer_is_listed"
+      ]
+    },
+    {
+      "mutation": "omit issuer name from readiness",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_proper_nouns.py::TestWhatTheReportSays::test_the_certification_contributes_both_its_names"
+      ]
+    },
+    {
+      "mutation": "report supplied names as untranslated",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_proper_nouns.py::TestWhatTheReportSays::test_the_employer_whose_name_was_supplied_is_not_listed"
+      ]
+    },
+    {
+      "mutation": "offer employer proper noun for drafting",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_proper_nouns.py::TestWhatTheReportSays::test_none_of_them_is_listed_as_needing_english"
+      ]
+    },
+    {
+      "mutation": "block generation on certification names",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_proper_nouns.py::TestWhatTheReportSays::test_the_report_still_says_the_document_can_be_made"
+      ]
+    },
+    {
+      "mutation": "coerce forbidden certification type to work experience",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_proper_nouns.py::TestACertificationCannotBeDrafted::test_the_type_is_refused"
+      ]
+    },
+    {
+      "mutation": "lose the already-English refusal reason",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_proper_nouns.py::TestACertificationCannotBeDrafted::test_a_type_that_can_be_drafted_gets_past_the_same_check"
+      ]
+    },
+    {
+      "mutation": "return not-found instead of invalid-field refusal",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_proper_nouns.py::TestACertificationCannotBeDrafted::test_an_employer_name_is_not_a_field_that_can_be_drafted"
+      ]
+    }
+  ]
+}
