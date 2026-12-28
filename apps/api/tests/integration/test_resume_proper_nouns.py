@@ -130,6 +130,25 @@ def report(client, auth_headers, proper_nouns):
 
 
 class TestWhatThePageCarries:
+    def test_no_invented_name_is_inserted_elsewhere_on_the_page(self, document):
+        """The fixed fixture fits on one page; an extra line is extra content.
+
+        Checking only lines containing a recorded name misses an invented
+        English name printed on a separate line.
+        """
+        assert _lines(document) == [
+            "Taro Yamada",
+            "Experience",
+            f"Engineer – {SUPPLIED_ENGLISH}",
+            "Apr 2021 – Present",
+            "Platform work.",
+            f"Software Engineer – {RECORDED_EMPLOYER}",
+            "Apr 2015 – Mar 2021",
+            "Platform work.",
+            "Certifications",
+            f"{CERTIFICATION} – {ISSUER} – Apr 2014",
+        ]
+
     def test_an_employer_with_no_english_name_appears_as_recorded(self, document):
         assert RECORDED_EMPLOYER in document
 

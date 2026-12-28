@@ -1,13 +1,15 @@
 # T066 — partial regression audit
 
-Current checkpoint (2026-12-28): **336 audited / 188 pending / 524 selected**.
-Seven unit modules (294 cases), non-database controls (7), snapshot (9),
-traceability (9), long-career (7), font (3), and the feature-005 agreement
-selection (7) have recorded mutation failures.
+Current checkpoint (2026-12-28): **349 audited / 176 pending / 525 selected**.
+Seven unit modules (294 cases), standalone controls outside the modules below
+(5), snapshot (9), traceability (9), long-career (7), font (3), feature-005
+agreement (7), and proper names (15) have recorded mutation failures. The two
+previously audited proper-name oracle controls are included in that module's
+15 cases, not counted again among standalone controls.
 This explicit inventory does not establish all of T066's scope. T066 stays open.
 
-Current publication increment: [#215](https://github.com/joshuel09/step-job/issues/215).
-Previous increments #207, #209, #211, and #213 merged in PRs #208, #210, #212, and #214.
+Current publication increment: [#217](https://github.com/joshuel09/step-job/issues/217).
+Previous increments #207, #209, #211, #213, and #215 merged in PRs #208, #210, #212, #214, and #216.
 Parent audit: [#203](https://github.com/joshuel09/step-job/issues/203).
 Dated checkpoints below preserve historical findings and earlier limitations;
 Git, Obsidian, Chromium, and local PostgreSQL are now available. Older unit
@@ -489,4 +491,29 @@ Exact evidence:
 [test-audit-agreement-evidence.json](./test-audit-agreement-evidence.json).
 
 The selected inventory now records **336 audited / 188 pending / 524 collected**.
+Full T066 remains open.
+
+
+## Proper-name module completed — 2026-12-28
+
+All 14 original proper-name cases passed when an injected renderer fault
+added invented English employer names on separate lines. The recorded-name
+line checks could not see those additions. A new whole-page assertion for
+the small fixed fixture now rejects the same fault, while retaining the
+line-specific checks and their positive/negative oracle controls. This is a
+test guard gap; no production invented name was observed. The exact-page
+expectation is fixture-specific, not a general proper-noun recognition rule.
+
+All 15 current module cases have mutation evidence. Thirteen newly verified
+cases cover separate-line/same-line inventions, supplied/recorded names,
+certification issuers, readiness name reporting and nonblocking generation,
+and draft refusal type/field/reason distinctions. The two earlier oracle
+controls are reused from their recorded evidence. Every new source mutation
+was restored byte-for-byte; the restored module passed 15 cases. Refusal
+mutations remained in validation paths, before provider selection.
+
+Exact evidence:
+[test-audit-proper-names-evidence.json](./test-audit-proper-names-evidence.json).
+The new guard expands the selected inventory to **349 audited / 176 pending /
+525 collected**: 12 previously pending cases plus one new case are verified.
 Full T066 remains open.
