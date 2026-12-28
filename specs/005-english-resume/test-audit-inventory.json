@@ -1,12 +1,12 @@
 {
-  "checkpoint": "2026-12-27",
+  "checkpoint": "2026-12-28",
   "scope": "Explicit feature-005 modules and selected shared guards; not a proof of the entire T066 scope",
   "collection_only": true,
   "database_classification": "Static engine fixture dependency; not an execution result",
   "counts": {
     "collected": 524,
-    "audit_recorded": 329,
-    "audit_pending": 195,
+    "audit_recorded": 336,
+    "audit_pending": 188,
     "database_fixture": 220
   },
   "tests": [
@@ -2392,37 +2392,37 @@
     },
     {
       "nodeid": "apps/api/tests/integration/test_document_agreement.py::TestTheResumeAgreesWithTheRirekisho::test_every_employer_is_on_both",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/integration/test_document_agreement.py::TestTheResumeAgreesWithTheRirekisho::test_each_employer_keeps_its_own_period",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/integration/test_document_agreement.py::TestTheResumeAgreesWithTheRirekisho::test_a_period_belonging_to_another_employer_is_not_on_this_one",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/integration/test_document_agreement.py::TestTheResumeAgreesWithTheRirekisho::test_an_ongoing_role_is_open_on_both",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/integration/test_document_agreement.py::TestTheResumeAgreesWithTheRirekisho::test_a_finished_role_is_closed_on_both",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/integration/test_document_agreement.py::TestWhatIsAllowedToDiffer::test_the_resume_carries_the_english_the_user_approved",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/integration/test_document_agreement.py::TestWhatIsAllowedToDiffer::test_and_the_periods_still_agree",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
