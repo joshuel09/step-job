@@ -1,13 +1,13 @@
 # T066 — partial regression audit
 
-Current checkpoint (2026-12-27): **329 audited / 195 pending / 524 selected**.
-Seven unit modules (294 cases), non-database controls (7), the full snapshot
-module (9), the full traceability module (9), the full long-career module
-(7), and the full font module (3) have recorded mutation failures.
+Current checkpoint (2026-12-28): **336 audited / 188 pending / 524 selected**.
+Seven unit modules (294 cases), non-database controls (7), snapshot (9),
+traceability (9), long-career (7), font (3), and the feature-005 agreement
+selection (7) have recorded mutation failures.
 This explicit inventory does not establish all of T066's scope. T066 stays open.
 
-Current publication increment: [#213](https://github.com/joshuel09/step-job/issues/213).
-Previous increments #207, #209, and #211 merged in PRs #208, #210, and #212.
+Current publication increment: [#215](https://github.com/joshuel09/step-job/issues/215).
+Previous increments #207, #209, #211, and #213 merged in PRs #208, #210, #212, and #214.
 Parent audit: [#203](https://github.com/joshuel09/step-job/issues/203).
 Dated checkpoints below preserve historical findings and earlier limitations;
 Git, Obsidian, Chromium, and local PostgreSQL are now available. Older unit
@@ -463,4 +463,30 @@ restored byte-for-byte; the restored module passed three tests. Exact evidence:
 [test-audit-font-evidence.json](./test-audit-font-evidence.json).
 
 The selected inventory now has **329 audited / 195 pending / 524 collected**.
+Full T066 remains open.
+
+
+## Feature-005 agreement selection completed — 2026-12-28
+
+All seven original feature-005 agreement cases passed with either of two
+separate faults: an approval lookup ignoring entry IDs, or an invented end
+date applied only to the approved ongoing role. The approved-title test
+checked only whether the English appeared anywhere, and the approved-period
+test checked only its start month.
+
+The title assertion now checks each short fixture heading against its own
+employer, including unchanged titles for unapproved entries. The period
+assertion checks the full expected interval, including its ongoing end.
+Both reproduced faults now fail. This fixes integration-test gaps; no
+production approval misbinding or invented end date was observed.
+
+All seven selected cases have observed mutation failures for changed employer
+names, wrong/reused periods, ongoing/finished-role confusion, approval binding,
+and start/end drift after approval. Each source mutation was restored
+byte-for-byte; the restored selection passed seven cases. Earlier Japanese-only
+agreement cases in the same file are not mutation-audited by this checkpoint.
+Exact evidence:
+[test-audit-agreement-evidence.json](./test-audit-agreement-evidence.json).
+
+The selected inventory now records **336 audited / 188 pending / 524 collected**.
 Full T066 remains open.

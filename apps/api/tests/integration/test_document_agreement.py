@@ -449,7 +449,11 @@ class TestWhatIsAllowedToDiffer:
     ):
         resume = _lines(_pdf(client, auth_headers, RESUME))
 
-        assert any("Section Chief" in line for line in resume)
+        # These short fixture headings fit on one line. An approval must not
+        # change another employer's title just because it is in the same PDF.
+        for name, title, _, _ in EMPLOYERS:
+            expected_title = "Section Chief" if name == EMPLOYERS[2][0] else title
+            assert f"{expected_title} – {name}" in resume, name
         assert not any("主任" in line for line in resume)
 
     def test_and_the_periods_still_agree(self, client, auth_headers, shared_profile, approved):
@@ -459,5 +463,5 @@ class TestWhatIsAllowedToDiffer:
         rirekisho = _pdf(client, auth_headers, RIREKISHO)
         resume = _pdf(client, auth_headers, RESUME)
 
-        assert _months(_resume_period(resume, name))[0] == (started.year, started.month)
+        assert _months(_resume_period(resume, name)) == [(started.year, started.month), None]
         assert f"{started.year}年{started.month}月" in _rirekisho_dates(rirekisho, name)

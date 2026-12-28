@@ -1,0 +1,68 @@
+{
+  "checkpoint": "2026-12-28",
+  "scope": "Seven feature-005 agreement cases only; earlier Japanese-document cases not audited here",
+  "collected_case_count": 7,
+  "restored_selection_passed": 7,
+  "pre_fix_probes": [
+    "all seven cases passed when approval lookup ignored entry IDs",
+    "all seven cases passed when an end date was invented only for approved ongoing role"
+  ],
+  "mutations": [
+    {
+      "mutation": "replace resume employer names",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_document_agreement.py::TestTheResumeAgreesWithTheRirekisho::test_every_employer_is_on_both"
+      ]
+    },
+    {
+      "mutation": "use end date as start date",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_document_agreement.py::TestTheResumeAgreesWithTheRirekisho::test_each_employer_keeps_its_own_period"
+      ]
+    },
+    {
+      "mutation": "reuse another employers period",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_document_agreement.py::TestTheResumeAgreesWithTheRirekisho::test_a_period_belonging_to_another_employer_is_not_on_this_one"
+      ]
+    },
+    {
+      "mutation": "invent an end for ongoing role",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_document_agreement.py::TestTheResumeAgreesWithTheRirekisho::test_an_ongoing_role_is_open_on_both"
+      ]
+    },
+    {
+      "mutation": "mark finished roles as ongoing",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_document_agreement.py::TestTheResumeAgreesWithTheRirekisho::test_a_finished_role_is_closed_on_both"
+      ]
+    },
+    {
+      "mutation": "apply approval without entry identity",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_document_agreement.py::TestWhatIsAllowedToDiffer::test_the_resume_carries_the_english_the_user_approved"
+      ]
+    },
+    {
+      "mutation": "invent end date only after approval",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_document_agreement.py::TestWhatIsAllowedToDiffer::test_and_the_periods_still_agree"
+      ]
+    },
+    {
+      "mutation": "borrow start date only after approval",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_document_agreement.py::TestWhatIsAllowedToDiffer::test_and_the_periods_still_agree"
+      ]
+    }
+  ]
+}
