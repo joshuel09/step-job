@@ -1,15 +1,16 @@
 # T066 — partial regression audit
 
-Current checkpoint (2026-12-28): **349 audited / 176 pending / 525 selected**.
+Current checkpoint (2026-12-29): **368 audited / 157 pending / 525 selected**.
 Seven unit modules (294 cases), standalone controls outside the modules below
 (5), snapshot (9), traceability (9), long-career (7), font (3), feature-005
-agreement (7), and proper names (15) have recorded mutation failures. The two
+agreement (7), proper names (15), and generation (19) have recorded mutation
+failures. The two
 previously audited proper-name oracle controls are included in that module's
 15 cases, not counted again among standalone controls.
 This explicit inventory does not establish all of T066's scope. T066 stays open.
 
-Current publication increment: [#217](https://github.com/joshuel09/step-job/issues/217).
-Previous increments #207, #209, #211, #213, and #215 merged in PRs #208, #210, #212, #214, and #216.
+Current publication increment: [#219](https://github.com/joshuel09/step-job/issues/219).
+Previous increments #207, #209, #211, #213, #215, and #217 merged in PRs #208, #210, #212, #214, #216, and #218.
 Parent audit: [#203](https://github.com/joshuel09/step-job/issues/203).
 Dated checkpoints below preserve historical findings and earlier limitations;
 Git, Obsidian, Chromium, and local PostgreSQL are now available. Older unit
@@ -517,3 +518,29 @@ Exact evidence:
 The new guard expands the selected inventory to **349 audited / 176 pending /
 525 collected**: 12 previously pending cases plus one new case are verified.
 Full T066 remains open.
+
+
+## Generation module completed — 2026-12-29
+
+All 19 original generation cases passed with a temporary router fault that
+returned A4 for preview while downloads remained Letter. Extracted text was
+unchanged, so the preview comparison did not see different page dimensions.
+The guard now compares each page's media/crop boxes, rotation and text; list
+comparison also detects different page counts/breaks. Preview-only paper,
+rotation and cropping mutations now fail. This is a regression-test gap, not
+an observed production preview mismatch. The guard does not rasterize pages
+or prove equality of every font, graphic, color or visual detail.
+
+All 19 generation cases have observed mutation failures across 24 faults:
+contact fields, employers/order, role titles/periods, education, supplied
+certification names, empty headings, include-skills behavior, private address
+leakage, calendar/locale rules, response metadata, preview presentation, and
+missing-profile-data/English refusals. The invalid snapshot UUID case fails
+at UUID parsing; the other recorded faults trigger assertions. Each source
+change was restored byte-for-byte, with every mutation isolated in its own
+pytest process. The restored module passed 19 cases.
+
+Exact evidence:
+[test-audit-generation-evidence.json](./test-audit-generation-evidence.json).
+Selected inventory: **368 audited / 157 pending / 525 collected**. Full T066
+remains open.
