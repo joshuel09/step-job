@@ -244,15 +244,30 @@ class TestWhatComesBackWithIt:
     def test_a_preview_is_the_same_document_shown_differently(
         self, client, auth_headers, resume_profile
     ):
-        """Only the disposition differs, so a user never previews one thing
-        and downloads another."""
+        """Compare geometry and text per page, not volatile PDF metadata.
+
+        Text alone can agree while paper size, cropping or orientation
+        differs. This is not a rasterized comparison of every visual detail.
+        """
         download = _response(client, auth_headers)
         preview = client.post(f"{PATH}?preview=true", headers=auth_headers, json={})
 
         assert preview.status_code == 200, preview.text
         assert "attachment" in download.headers["Content-Disposition"]
         assert "inline" in preview.headers["Content-Disposition"]
-        assert _text(download.content) == _text(preview.content)
+
+        def presentation(pdf: bytes):
+            return [
+                (
+                    tuple(page.mediabox),
+                    tuple(page.cropbox),
+                    page.rotation,
+                    page.extract_text() or "",
+                )
+                for page in PdfReader(io.BytesIO(pdf)).pages
+            ]
+
+        assert presentation(download.content) == presentation(preview.content)
 
 
 class TestWhenItCannotBeProduced:

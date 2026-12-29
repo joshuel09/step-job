@@ -1,0 +1,201 @@
+{
+  "checkpoint": "2026-12-29",
+  "scope": "All 19 generation cases; preview geometry/text equality is not full pixel equality",
+  "collected_case_count": 19,
+  "restored_module_passed": 19,
+  "pre_fix_probe": "all 19 original cases passed with A4 preview and Letter download",
+  "mutations": [
+    {
+      "mutation": "change applicant name",
+      "detected": true,
+      "failure_mode": "assertion failure",
+      "failures": [
+        "apps/api/tests/integration/test_resume_generate.py::TestWhatIsOnThePage::test_the_name_and_both_ways_to_reach_the_person"
+      ]
+    },
+    {
+      "mutation": "omit contact email",
+      "detected": true,
+      "failure_mode": "assertion failure",
+      "failures": [
+        "apps/api/tests/integration/test_resume_generate.py::TestWhatIsOnThePage::test_the_name_and_both_ways_to_reach_the_person"
+      ]
+    },
+    {
+      "mutation": "omit contact phone",
+      "detected": true,
+      "failure_mode": "assertion failure",
+      "failures": [
+        "apps/api/tests/integration/test_resume_generate.py::TestWhatIsOnThePage::test_the_name_and_both_ways_to_reach_the_person"
+      ]
+    },
+    {
+      "mutation": "omit recorded employer names",
+      "detected": true,
+      "failure_mode": "assertion failure",
+      "failures": [
+        "apps/api/tests/integration/test_resume_generate.py::TestWhatIsOnThePage::test_both_employers_appear"
+      ]
+    },
+    {
+      "mutation": "sort experience oldest first",
+      "detected": true,
+      "failure_mode": "assertion failure",
+      "failures": [
+        "apps/api/tests/integration/test_resume_generate.py::TestWhatIsOnThePage::test_the_most_recent_role_comes_first"
+      ]
+    },
+    {
+      "mutation": "misstate role titles",
+      "detected": true,
+      "failure_mode": "assertion failure",
+      "failures": [
+        "apps/api/tests/integration/test_resume_generate.py::TestWhatIsOnThePage::test_each_role_carries_its_title_and_period"
+      ]
+    },
+    {
+      "mutation": "use finished-role end as its start",
+      "detected": true,
+      "failure_mode": "assertion failure",
+      "failures": [
+        "apps/api/tests/integration/test_resume_generate.py::TestWhatIsOnThePage::test_each_role_carries_its_title_and_period"
+      ]
+    },
+    {
+      "mutation": "omit education section",
+      "detected": true,
+      "failure_mode": "assertion failure",
+      "failures": [
+        "apps/api/tests/integration/test_resume_generate.py::TestWhatIsOnThePage::test_education_appears"
+      ]
+    },
+    {
+      "mutation": "ignore supplied English certification name",
+      "detected": true,
+      "failure_mode": "assertion failure",
+      "failures": [
+        "apps/api/tests/integration/test_resume_generate.py::TestWhatIsOnThePage::test_a_supplied_english_certification_name_is_used"
+      ]
+    },
+    {
+      "mutation": "print empty certifications heading",
+      "detected": true,
+      "failure_mode": "assertion failure",
+      "failures": [
+        "apps/api/tests/integration/test_resume_generate.py::TestWhatIsNotOnThePage::test_no_certifications_heading_without_certifications"
+      ]
+    },
+    {
+      "mutation": "ignore include_skills false",
+      "detected": true,
+      "failure_mode": "assertion failure",
+      "failures": [
+        "apps/api/tests/integration/test_resume_generate.py::TestWhatIsNotOnThePage::test_the_skills_section_goes_when_the_user_says_so"
+      ]
+    },
+    {
+      "mutation": "fold private stored address into contact name",
+      "detected": true,
+      "failure_mode": "assertion failure",
+      "failures": [
+        "apps/api/tests/integration/test_resume_generate.py::TestWhatIsNotOnThePage::test_nothing_from_the_japan_profile_or_the_identity_beyond_contact"
+      ]
+    },
+    {
+      "mutation": "remove every Western period",
+      "detected": true,
+      "failure_mode": "assertion failure",
+      "failures": [
+        "apps/api/tests/integration/test_resume_generate.py::TestDates::test_a_period_reads_the_way_an_english_resume_writes_one"
+      ]
+    },
+    {
+      "mutation": "insert era label on page",
+      "detected": true,
+      "failure_mode": "assertion failure",
+      "failures": [
+        "apps/api/tests/integration/test_resume_generate.py::TestDates::test_no_era_name_appears_anywhere"
+      ]
+    },
+    {
+      "mutation": "switch period calendar for Japanese interface",
+      "detected": true,
+      "failure_mode": "assertion failure",
+      "failures": [
+        "apps/api/tests/integration/test_resume_generate.py::TestDates::test_a_japanese_interface_locale_changes_none_of_it"
+      ]
+    },
+    {
+      "mutation": "insert Japanese date punctuation",
+      "detected": true,
+      "failure_mode": "assertion failure",
+      "failures": [
+        "apps/api/tests/integration/test_resume_generate.py::TestDates::test_no_japanese_date_punctuation_appears_either"
+      ]
+    },
+    {
+      "mutation": "return invalid snapshot UUID",
+      "detected": true,
+      "failure_mode": "UUID parsing failure",
+      "failures": [
+        "apps/api/tests/integration/test_resume_generate.py::TestWhatComesBackWithIt::test_a_snapshot_id_is_returned"
+      ]
+    },
+    {
+      "mutation": "return zero page count",
+      "detected": true,
+      "failure_mode": "assertion failure",
+      "failures": [
+        "apps/api/tests/integration/test_resume_generate.py::TestWhatComesBackWithIt::test_the_page_count_is_returned"
+      ]
+    },
+    {
+      "mutation": "use A4 for preview only",
+      "detected": true,
+      "failure_mode": "assertion failure",
+      "failures": [
+        "apps/api/tests/integration/test_resume_generate.py::TestWhatComesBackWithIt::test_a_preview_is_the_same_document_shown_differently"
+      ]
+    },
+    {
+      "mutation": "rotate preview only",
+      "detected": true,
+      "failure_mode": "assertion failure",
+      "failures": [
+        "apps/api/tests/integration/test_resume_generate.py::TestWhatComesBackWithIt::test_a_preview_is_the_same_document_shown_differently"
+      ]
+    },
+    {
+      "mutation": "crop preview only",
+      "detected": true,
+      "failure_mode": "assertion failure",
+      "failures": [
+        "apps/api/tests/integration/test_resume_generate.py::TestWhatComesBackWithIt::test_a_preview_is_the_same_document_shown_differently"
+      ]
+    },
+    {
+      "mutation": "allow profile with no career history",
+      "detected": true,
+      "failure_mode": "assertion failure",
+      "failures": [
+        "apps/api/tests/integration/test_resume_generate.py::TestWhenItCannotBeProduced::test_a_profile_with_no_career_history_is_refused"
+      ]
+    },
+    {
+      "mutation": "invent identity instead of refusing missing name",
+      "detected": true,
+      "failure_mode": "assertion failure",
+      "failures": [
+        "apps/api/tests/integration/test_resume_generate.py::TestWhenItCannotBeProduced::test_a_profile_with_no_name_is_refused"
+      ]
+    },
+    {
+      "mutation": "require English for Japanese role titles",
+      "detected": true,
+      "failure_mode": "assertion failure",
+      "failures": [
+        "apps/api/tests/integration/test_resume_generate.py::TestWhenItCannotBeProduced::test_a_missing_english_version_is_not_a_refusal"
+      ]
+    }
+  ]
+}
