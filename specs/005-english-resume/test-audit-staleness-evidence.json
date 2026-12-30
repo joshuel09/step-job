@@ -1,0 +1,118 @@
+{
+  "checkpoint": "2026-12-30",
+  "scope": "All 11 staleness integration cases; application approval lifecycle metadata and reporting only",
+  "collected_case_count": 11,
+  "restored_module_passed": 11,
+  "pre_fix_probes": [
+    "all 11 original cases passed when story edits deleted approvals",
+    "old reapproval case passed when repeat approval deleted its row"
+  ],
+  "mutations": [
+    {
+      "mutation": "hide changed-source staleness",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_translation_staleness.py::TestWhenTheSourceChanges::test_the_approval_is_reported_stale_with_the_new_source"
+      ]
+    },
+    {
+      "mutation": "report obsolete source text",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_translation_staleness.py::TestWhenTheSourceChanges::test_the_approval_is_reported_stale_with_the_new_source"
+      ]
+    },
+    {
+      "mutation": "misreport approved English",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_translation_staleness.py::TestWhenTheSourceChanges::test_the_approval_is_reported_stale_with_the_new_source"
+      ]
+    },
+    {
+      "mutation": "delete work approval on source edit",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_translation_staleness.py::TestWhenTheSourceChanges::test_it_is_still_stored"
+      ]
+    },
+    {
+      "mutation": "render recorded source instead of approved English",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_translation_staleness.py::TestWhenTheSourceChanges::test_the_document_is_still_produced_and_carries_it"
+      ]
+    },
+    {
+      "mutation": "block generation on stale approval",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_translation_staleness.py::TestWhenTheSourceChanges::test_the_report_still_says_the_document_can_be_made"
+      ]
+    },
+    {
+      "mutation": "treat stale approval as missing English",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_translation_staleness.py::TestWhenTheSourceChanges::test_it_is_not_asked_for_again"
+      ]
+    },
+    {
+      "mutation": "include stale stories in resume readiness",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_translation_staleness.py::TestAnApprovalThisDocumentDoesNotPrint::test_a_stale_story_is_not_reported_here"
+      ]
+    },
+    {
+      "mutation": "delete story approval during source edit",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_translation_staleness.py::TestAnApprovalThisDocumentDoesNotPrint::test_a_stale_story_is_not_reported_here",
+        "apps/api/tests/integration/test_translation_staleness.py::TestAnApprovalThisDocumentDoesNotPrint::test_but_it_is_still_stored"
+      ]
+    },
+    {
+      "mutation": "report fresh approval as stale",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_translation_staleness.py::TestWhenTheSourceDoesNotChange::test_nothing_is_reported"
+      ]
+    },
+    {
+      "mutation": "unrelated employer edit mutates approved title",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_translation_staleness.py::TestWhenTheSourceDoesNotChange::test_an_unrelated_edit_leaves_it_alone"
+      ]
+    },
+    {
+      "mutation": "rebase approval metadata onto previous source during edits",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_translation_staleness.py::TestWhenTheSourceDoesNotChange::test_editing_back_to_the_original_is_not_a_change"
+      ]
+    },
+    {
+      "mutation": "skip source-version metadata refresh on reapproval",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_translation_staleness.py::TestWhenTheSourceDoesNotChange::test_re_approving_clears_it"
+      ]
+    },
+    {
+      "mutation": "repeat approval deletes row and returns old response",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_translation_staleness.py::TestWhenTheSourceDoesNotChange::test_re_approving_clears_it"
+      ]
+    },
+    {
+      "mutation": "repeat approval deletes row but returns valid updated response",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_translation_staleness.py::TestWhenTheSourceDoesNotChange::test_re_approving_clears_it"
+      ]
+    }
+  ]
+}

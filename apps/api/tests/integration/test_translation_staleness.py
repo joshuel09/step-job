@@ -14,10 +14,11 @@ user. They approved those words. A typo fix does not take that back.
 """
 
 import io
+import uuid
 from datetime import date
 
 import pytest
-from app.translations.models import EntryTranslation
+from app.translations.models import EntryTranslation, TranslatableEntry
 from pypdf import PdfReader
 from sqlalchemy import select
 
@@ -26,6 +27,10 @@ READINESS = f"{PATH}/readiness"
 TRANSLATIONS = "/api/v1/profile/translations"
 
 APPROVED = "Section Chief, platform team"
+REAPPROVED = "Department Head, platform team"
+STORY_APPROVED = "Halved the build time"
+STORY_SOURCE = "ビルド時間を半分にした"
+STORY_EDITED_SOURCE = "ビルド時間を三分の一にした"
 
 
 @pytest.fixture
@@ -64,6 +69,41 @@ def approved(client, auth_headers, session, profile):
     assert stored.status_code == 200, stored.text
     assert stored.json()["is_stale"] is False
     return experience
+
+
+@pytest.fixture
+def stale_story(client, auth_headers, approved):
+    """A real story approval followed by a successful source edit."""
+    created = client.post(
+        "/api/v1/profile/stories",
+        headers=auth_headers,
+        json={
+            "title": STORY_SOURCE,
+            "challenge": "ビルドが遅かった",
+            "action": "キャッシュを導入した",
+            "result": "半分になった",
+        },
+    )
+    assert created.status_code == 201, created.text
+    story_id = created.json()["id"]
+    stored = client.put(
+        TRANSLATIONS,
+        headers=auth_headers,
+        json={
+            "entry_type": "career_story",
+            "entry_id": story_id,
+            "field": "title",
+            "text": STORY_APPROVED,
+        },
+    )
+    assert stored.status_code == 200, stored.text
+    edited = client.patch(
+        f"/api/v1/profile/stories/{story_id}",
+        headers=auth_headers,
+        json={"title": STORY_EDITED_SOURCE},
+    )
+    assert edited.status_code == 200, edited.text
+    return uuid.UUID(story_id)
 
 
 def _edit(client, auth_headers, experience, title: str) -> None:
@@ -135,72 +175,39 @@ class TestWhenTheSourceChanges:
 
 
 class TestAnApprovalThisDocumentDoesNotPrint:
-    def test_a_stale_story_is_not_reported_here(self, client, auth_headers, approved):
-        """A story's English is kept and the 職務経歴書 prints it. This
-        report is the resume's, and a resume has no section for a story —
-        so asking its reader to re-read an approval that appears nowhere on
-        their page is the same mistake as listing one under
-        `needs_english`."""
-        story = client.post(
-            "/api/v1/profile/stories",
-            headers=auth_headers,
-            json={
-                "title": "ビルド時間を半分にした",
-                "challenge": "ビルドが遅かった",
-                "action": "キャッシュを導入した",
-                "result": "半分になった",
-            },
+    def test_a_stale_story_is_not_reported_here(self, client, auth_headers, stale_story):
+        """Prove the stale approval exists before checking report filtering."""
+        listed = client.get(TRANSLATIONS, headers=auth_headers)
+        assert listed.status_code == 200, listed.text
+        stories = [
+            row
+            for row in listed.json()
+            if row["entry_type"] == "career_story"
+            and row["entry_id"] == str(stale_story)
+            and row["field"] == "title"
+        ]
+        assert len(stories) == 1, stories
+        assert stories[0]["is_stale"] is True
+        assert stories[0]["source_text"] == STORY_EDITED_SOURCE
+        assert stories[0]["text"] == STORY_APPROVED
+
+        report = client.get(READINESS, headers=auth_headers)
+        assert report.status_code == 200, report.text
+        assert report.json()["stale_translations"] == []
+
+    def test_but_it_is_still_stored(self, session, profile, stale_story):
+        """Editing the source retains the approval in storage, not just a view."""
+        rows = list(
+            session.scalars(
+                select(EntryTranslation).where(
+                    EntryTranslation.profile_id == profile.id,
+                    EntryTranslation.entry_type == TranslatableEntry.career_story,
+                    EntryTranslation.entry_id == stale_story,
+                    EntryTranslation.field == "title",
+                )
+            )
         )
-        assert story.status_code == 201, story.text
-        story_id = story.json()["id"]
-        client.put(
-            TRANSLATIONS,
-            headers=auth_headers,
-            json={
-                "entry_type": "career_story",
-                "entry_id": story_id,
-                "field": "title",
-                "text": "Halved the build time",
-            },
-        )
-        edited = client.patch(
-            f"/api/v1/profile/stories/{story_id}",
-            headers=auth_headers,
-            json={"title": "ビルド時間を三分の一にした"},
-        )
-        assert edited.status_code == 200, edited.text
-
-        report = client.get(READINESS, headers=auth_headers).json()
-
-        assert report["stale_translations"] == []
-
-    def test_but_it_is_still_stored(self, client, auth_headers, session, profile, approved):
-        """Filtered out of one document's report, not discarded. The other
-        document still prints it, and the user still approved it."""
-        story_id = client.post(
-            "/api/v1/profile/stories",
-            headers=auth_headers,
-            json={
-                "title": "ビルド時間を半分にした",
-                "challenge": "ビルドが遅かった",
-                "action": "キャッシュを導入した",
-                "result": "半分になった",
-            },
-        ).json()["id"]
-        client.put(
-            TRANSLATIONS,
-            headers=auth_headers,
-            json={
-                "entry_type": "career_story",
-                "entry_id": story_id,
-                "field": "title",
-                "text": "Halved the build time",
-            },
-        )
-
-        listed = client.get(TRANSLATIONS, headers=auth_headers).json()
-
-        assert "Halved the build time" in [row["text"] for row in listed]
+        assert [row.approved_text for row in rows] == [STORY_APPROVED]
 
 
 class TestWhenTheSourceDoesNotChange:
@@ -237,15 +244,33 @@ class TestWhenTheSourceDoesNotChange:
         and says again what it should read in English."""
         _edit(client, auth_headers, approved, "部長")
 
-        client.put(
+        saved = client.put(
             TRANSLATIONS,
             headers=auth_headers,
             json={
                 "entry_type": "work_experience",
                 "entry_id": str(approved.id),
                 "field": "job_title",
-                "text": "Department Head, platform team",
+                "text": REAPPROVED,
             },
         )
+        assert saved.status_code == 200, saved.text
+        assert saved.json()["text"] == REAPPROVED
+        assert saved.json()["is_stale"] is False
 
-        assert client.get(READINESS, headers=auth_headers).json()["stale_translations"] == []
+        listed = client.get(TRANSLATIONS, headers=auth_headers)
+        assert listed.status_code == 200, listed.text
+        rows = [
+            row
+            for row in listed.json()
+            if row["entry_type"] == "work_experience"
+            and row["entry_id"] == str(approved.id)
+            and row["field"] == "job_title"
+        ]
+        assert len(rows) == 1, rows
+        assert rows[0]["text"] == REAPPROVED
+        assert rows[0]["is_stale"] is False
+
+        report = client.get(READINESS, headers=auth_headers)
+        assert report.status_code == 200, report.text
+        assert report.json()["stale_translations"] == []

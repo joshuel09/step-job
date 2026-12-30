@@ -1,12 +1,12 @@
 {
-  "checkpoint": "2026-12-29",
+  "checkpoint": "2026-12-30",
   "scope": "Explicit feature-005 modules and selected shared guards; not a proof of the entire T066 scope",
   "collection_only": true,
   "database_classification": "Static engine fixture dependency; not an execution result",
   "counts": {
     "collected": 525,
-    "audit_recorded": 368,
-    "audit_pending": 157,
+    "audit_recorded": 379,
+    "audit_pending": 146,
     "database_fixture": 221
   },
   "tests": [
@@ -2342,57 +2342,57 @@
     },
     {
       "nodeid": "apps/api/tests/integration/test_translation_staleness.py::TestWhenTheSourceChanges::test_the_approval_is_reported_stale_with_the_new_source",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/integration/test_translation_staleness.py::TestWhenTheSourceChanges::test_it_is_still_stored",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/integration/test_translation_staleness.py::TestWhenTheSourceChanges::test_the_document_is_still_produced_and_carries_it",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/integration/test_translation_staleness.py::TestWhenTheSourceChanges::test_the_report_still_says_the_document_can_be_made",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/integration/test_translation_staleness.py::TestWhenTheSourceChanges::test_it_is_not_asked_for_again",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/integration/test_translation_staleness.py::TestAnApprovalThisDocumentDoesNotPrint::test_a_stale_story_is_not_reported_here",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/integration/test_translation_staleness.py::TestAnApprovalThisDocumentDoesNotPrint::test_but_it_is_still_stored",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/integration/test_translation_staleness.py::TestWhenTheSourceDoesNotChange::test_nothing_is_reported",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/integration/test_translation_staleness.py::TestWhenTheSourceDoesNotChange::test_an_unrelated_edit_leaves_it_alone",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/integration/test_translation_staleness.py::TestWhenTheSourceDoesNotChange::test_editing_back_to_the_original_is_not_a_change",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/integration/test_translation_staleness.py::TestWhenTheSourceDoesNotChange::test_re_approving_clears_it",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
