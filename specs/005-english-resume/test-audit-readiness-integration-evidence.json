@@ -1,0 +1,183 @@
+{
+  "checkpoint": "2026-12-30",
+  "scope": "All 16 readiness integration cases; separate from the seven readiness unit cases",
+  "collected_case_count": 16,
+  "restored_module_passed": 16,
+  "pre_fix_probes": [
+    "all 16 original cases passed when English example creation was rejected",
+    "all 16 passed when first-field source text was reused for every field",
+    "all 16 passed with zero UUIDs in reported entries"
+  ],
+  "mutations": [
+    {
+      "mutation": "hide required profile fields",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_readiness.py::TestWhatIsMissingBeforeAnythingIsMade::test_an_empty_profile_cannot_generate_and_says_why"
+      ]
+    },
+    {
+      "mutation": "return success before generation validation",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_readiness.py::TestWhatIsMissingBeforeAnythingIsMade::test_and_generation_refuses_the_same_profile"
+      ]
+    },
+    {
+      "mutation": "report valid profile as blocked",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_readiness.py::TestWhatIsMissingBeforeAnythingIsMade::test_a_profile_with_a_name_and_a_role_can_generate"
+      ]
+    },
+    {
+      "mutation": "require optional email only at generation",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_readiness.py::TestWhatIsMissingBeforeAnythingIsMade::test_a_profile_with_a_name_and_a_role_can_generate"
+      ]
+    },
+    {
+      "mutation": "refuse readiness for existing profile",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_readiness.py::TestWhatIsMissingBeforeAnythingIsMade::test_a_report_is_given_to_a_profile_that_cannot_generate_at_all"
+      ]
+    },
+    {
+      "mutation": "create profile during readiness lookup",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_readiness.py::TestWhatIsMissingBeforeAnythingIsMade::test_a_caller_with_no_profile_is_a_404"
+      ]
+    },
+    {
+      "mutation": "reuse first field source text",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_readiness.py::TestWhatStillNeedsEnglish::test_each_japanese_field_is_named_with_its_text"
+      ]
+    },
+    {
+      "mutation": "report zero IDs for translatable fields",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_readiness.py::TestWhatStillNeedsEnglish::test_each_japanese_field_is_named_with_its_text"
+      ]
+    },
+    {
+      "mutation": "omit Japanese education field",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_readiness.py::TestWhatStillNeedsEnglish::test_each_japanese_field_is_named_with_its_text"
+      ]
+    },
+    {
+      "mutation": "report wrong entry labels",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_readiness.py::TestWhatStillNeedsEnglish::test_the_entry_is_named_so_the_user_knows_which_one"
+      ]
+    },
+    {
+      "mutation": "one approval suppresses every field on entry",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_readiness.py::TestWhatStillNeedsEnglish::test_approving_one_takes_it_off_the_list"
+      ]
+    },
+    {
+      "mutation": "approval overwrites Japanese source",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_readiness.py::TestWhatStillNeedsEnglish::test_approving_one_takes_it_off_the_list"
+      ]
+    },
+    {
+      "mutation": "reject English example creation",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_readiness.py::TestWhatStillNeedsEnglish::test_a_field_already_in_english_is_not_reported",
+        "apps/api/tests/integration/test_resume_readiness.py::TestWhichOrganisationsStillNeedAName::test_a_name_already_in_english_is_not_reported"
+      ]
+    },
+    {
+      "mutation": "report English text as needing English",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_readiness.py::TestWhatStillNeedsEnglish::test_a_field_already_in_english_is_not_reported"
+      ]
+    },
+    {
+      "mutation": "reject example story creation",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_readiness.py::TestWhatStillNeedsEnglish::test_a_career_story_is_never_reported"
+      ]
+    },
+    {
+      "mutation": "misclassify reported fields as stories",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_readiness.py::TestWhatStillNeedsEnglish::test_a_career_story_is_never_reported"
+      ]
+    },
+    {
+      "mutation": "block untranslated Japanese roles at generation",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_readiness.py::TestWhatStillNeedsEnglish::test_nothing_missing_stops_the_document"
+      ]
+    },
+    {
+      "mutation": "omit employers from untranslated names",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_readiness.py::TestWhichOrganisationsStillNeedAName::test_one_with_no_english_name_is_reported"
+      ]
+    },
+    {
+      "mutation": "report zero IDs for proper names",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_readiness.py::TestWhichOrganisationsStillNeedAName::test_one_with_no_english_name_is_reported",
+        "apps/api/tests/integration/test_resume_readiness.py::TestWhichOrganisationsStillNeedAName::test_a_certification_has_two_of_them"
+      ]
+    },
+    {
+      "mutation": "report supplied names as missing",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_readiness.py::TestWhichOrganisationsStillNeedAName::test_one_the_user_has_already_supplied_is_not"
+      ]
+    },
+    {
+      "mutation": "omit certification issuer field",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_readiness.py::TestWhichOrganisationsStillNeedAName::test_a_certification_has_two_of_them"
+      ]
+    },
+    {
+      "mutation": "duplicate certification name as issuer source",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_readiness.py::TestWhichOrganisationsStillNeedAName::test_a_certification_has_two_of_them"
+      ]
+    },
+    {
+      "mutation": "report English organisation as missing name",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_readiness.py::TestWhichOrganisationsStillNeedAName::test_a_name_already_in_english_is_not_reported"
+      ]
+    },
+    {
+      "mutation": "offer proper noun for model drafting",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/integration/test_resume_readiness.py::TestWhichOrganisationsStillNeedAName::test_a_name_is_never_in_needs_english"
+      ]
+    }
+  ]
+}

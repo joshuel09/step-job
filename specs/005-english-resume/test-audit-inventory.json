@@ -5,8 +5,8 @@
   "database_classification": "Static engine fixture dependency; not an execution result",
   "counts": {
     "collected": 525,
-    "audit_recorded": 379,
-    "audit_pending": 146,
+    "audit_recorded": 395,
+    "audit_pending": 130,
     "database_fixture": 221
   },
   "tests": [
@@ -1882,82 +1882,82 @@
     },
     {
       "nodeid": "apps/api/tests/integration/test_resume_readiness.py::TestWhatIsMissingBeforeAnythingIsMade::test_an_empty_profile_cannot_generate_and_says_why",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/integration/test_resume_readiness.py::TestWhatIsMissingBeforeAnythingIsMade::test_and_generation_refuses_the_same_profile",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/integration/test_resume_readiness.py::TestWhatIsMissingBeforeAnythingIsMade::test_a_profile_with_a_name_and_a_role_can_generate",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/integration/test_resume_readiness.py::TestWhatIsMissingBeforeAnythingIsMade::test_a_report_is_given_to_a_profile_that_cannot_generate_at_all",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/integration/test_resume_readiness.py::TestWhatIsMissingBeforeAnythingIsMade::test_a_caller_with_no_profile_is_a_404",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/integration/test_resume_readiness.py::TestWhatStillNeedsEnglish::test_each_japanese_field_is_named_with_its_text",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/integration/test_resume_readiness.py::TestWhatStillNeedsEnglish::test_the_entry_is_named_so_the_user_knows_which_one",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/integration/test_resume_readiness.py::TestWhatStillNeedsEnglish::test_approving_one_takes_it_off_the_list",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/integration/test_resume_readiness.py::TestWhatStillNeedsEnglish::test_a_field_already_in_english_is_not_reported",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/integration/test_resume_readiness.py::TestWhatStillNeedsEnglish::test_a_career_story_is_never_reported",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/integration/test_resume_readiness.py::TestWhatStillNeedsEnglish::test_nothing_missing_stops_the_document",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/integration/test_resume_readiness.py::TestWhichOrganisationsStillNeedAName::test_one_with_no_english_name_is_reported",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/integration/test_resume_readiness.py::TestWhichOrganisationsStillNeedAName::test_one_the_user_has_already_supplied_is_not",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/integration/test_resume_readiness.py::TestWhichOrganisationsStillNeedAName::test_a_certification_has_two_of_them",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/integration/test_resume_readiness.py::TestWhichOrganisationsStillNeedAName::test_a_name_already_in_english_is_not_reported",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/integration/test_resume_readiness.py::TestWhichOrganisationsStillNeedAName::test_a_name_is_never_in_needs_english",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {

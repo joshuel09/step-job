@@ -33,6 +33,24 @@ def _can_actually_generate(client, auth_headers) -> bool:
     return status == 200
 
 
+def _record_english_experience(client, auth_headers) -> None:
+    """Absence checks need a real, readable English entry to say anything."""
+    body = {
+        "employer_name": "Example Corp",
+        "job_title": "Software Engineer",
+        "description": "Platform work on the billing service.",
+        "started_on": "2021-04-01",
+    }
+    created = client.post("/api/v1/profile/experiences", headers=auth_headers, json=body)
+    assert created.status_code == 201, created.text
+    entry_id = created.json()["id"]
+    saved = client.get(f"/api/v1/profile/experiences/{entry_id}", headers=auth_headers)
+    assert saved.status_code == 200, saved.text
+    assert saved.json()["id"] == entry_id
+    for field, value in body.items():
+        assert saved.json()[field] == value, field
+
+
 @pytest.fixture
 def profile(session, user_id):
     from app.career import service
@@ -115,27 +133,38 @@ class TestWhatStillNeedsEnglish:
             for item in _report(client, auth_headers)["needs_english"]
         }
 
-        assert set(needed) == {
-            ("work_experience", "job_title"),
-            ("work_experience", "description"),
-            ("education", "qualification"),
-            ("education", "field_of_study"),
+        experience_id = str(japanese_profile["experience"].id)
+        education_id = str(japanese_profile["education"].id)
+        expected = {
+            ("work_experience", "job_title"): (experience_id, "課長"),
+            ("work_experience", "description"): (experience_id, "社内システムの開発を担当。"),
+            ("education", "qualification"): (education_id, "学士"),
+            ("education", "field_of_study"): (education_id, "情報工学"),
         }
-        assert needed[("work_experience", "job_title")]["source_text"] == "課長"
+        assert set(needed) == set(expected)
+        for key, (entry_id, text) in expected.items():
+            assert needed[key]["entry_id"] == entry_id, key
+            assert needed[key]["source_text"] == text, key
 
     def test_the_entry_is_named_so_the_user_knows_which_one(
         self, client, auth_headers, japanese_profile
     ):
         """An id tells the user nothing. The employer does."""
-        labels = {item["label"] for item in _report(client, auth_headers)["needs_english"]}
+        items = _report(client, auth_headers)["needs_english"]
+        labels = {item["label"] for item in items}
 
         assert labels == {"株式会社サンプル", "サンプル大学"}
+        expected = {"work_experience": "株式会社サンプル", "education": "サンプル大学"}
+        for item in items:
+            assert item["label"] == expected[item["entry_type"]]
 
-    def test_approving_one_takes_it_off_the_list(self, client, auth_headers, japanese_profile):
+    def test_approving_one_takes_it_off_the_list(
+        self, client, auth_headers, session, japanese_profile
+    ):
         """Scenario 8: approving once is enough, and the same work is not
         asked for twice (SC-012)."""
         entry = japanese_profile["experience"]
-        client.put(
+        saved = client.put(
             TRANSLATIONS,
             headers=auth_headers,
             json={
@@ -145,6 +174,22 @@ class TestWhatStillNeedsEnglish:
                 "text": "Section Chief",
             },
         )
+        assert saved.status_code == 200, saved.text
+        assert saved.json()["text"] == "Section Chief"
+        assert saved.json()["is_stale"] is False
+        listed = client.get(TRANSLATIONS, headers=auth_headers)
+        assert listed.status_code == 200, listed.text
+        approvals = [
+            item
+            for item in listed.json()
+            if item["entry_type"] == "work_experience"
+            and item["entry_id"] == str(entry.id)
+            and item["field"] == "job_title"
+        ]
+        assert len(approvals) == 1, approvals
+        assert approvals[0]["text"] == "Section Chief"
+        session.refresh(entry)
+        assert entry.job_title == "課長", "approval must preserve the recorded source"
 
         remaining = {
             (item["entry_type"], item["field"])
@@ -157,16 +202,7 @@ class TestWhatStillNeedsEnglish:
     def test_a_field_already_in_english_is_not_reported(self, client, auth_headers, profile):
         """There is nothing to draft: the text is its own English version,
         and reporting it would ask the user to fix what is not broken."""
-        client.post(
-            "/api/v1/profile/experiences",
-            headers=auth_headers,
-            json={
-                "employer_name": "Example Corp",
-                "job_title": "Software Engineer",
-                "description": "Platform work on the billing service.",
-                "started_on": "2021-04-01",
-            },
-        )
+        _record_english_experience(client, auth_headers)
 
         assert _report(client, auth_headers)["needs_english"] == []
 
@@ -174,7 +210,7 @@ class TestWhatStillNeedsEnglish:
         """Stories are translatable and the 職務経歴書 prints them. A resume
         has no section for one, so reporting it would send the user off to
         do work that changes nothing on the page."""
-        client.post(
+        created = client.post(
             "/api/v1/profile/stories",
             headers=auth_headers,
             json={
@@ -184,10 +220,15 @@ class TestWhatStillNeedsEnglish:
                 "result": "半分になった",
             },
         )
+        assert created.status_code == 201, created.text
+        stored = client.get(f"/api/v1/profile/stories/{created.json()['id']}", headers=auth_headers)
+        assert stored.status_code == 200, stored.text
+        assert stored.json()["title"] == "ビルド時間を半分にした"
 
         types = {item["entry_type"] for item in _report(client, auth_headers)["needs_english"]}
 
         assert "career_story" not in types
+        assert types == {"work_experience", "education"}
 
     def test_nothing_missing_stops_the_document(self, client, auth_headers, japanese_profile):
         """The whole report can be non-empty and the resume still
@@ -201,11 +242,18 @@ class TestWhatStillNeedsEnglish:
 class TestWhichOrganisationsStillNeedAName:
     def test_one_with_no_english_name_is_reported(self, client, auth_headers, japanese_profile):
         reported = [
-            (item["entry_type"], item["field"], item["recorded_name"])
+            (item["entry_type"], item["entry_id"], item["field"], item["recorded_name"])
             for item in _report(client, auth_headers)["untranslated_names"]
         ]
 
-        assert reported == [("work_experience", "employer_name", "株式会社サンプル")]
+        assert reported == [
+            (
+                "work_experience",
+                str(japanese_profile["experience"].id),
+                "employer_name",
+                "株式会社サンプル",
+            )
+        ]
 
     def test_one_the_user_has_already_supplied_is_not(self, client, auth_headers, japanese_profile):
         """The education entry has `institution_english`. The
@@ -222,30 +270,26 @@ class TestWhichOrganisationsStillNeedAName:
         name and an issuer and neither is ever drafted — both are proper
         nouns, and an invented awarding body is a claim the applicant has
         to answer for (R-002)."""
-        client.post(
+        created = client.post(
             "/api/v1/profile/certifications",
             headers=auth_headers,
             json={"name": "基本情報技術者", "issuer": "情報処理推進機構"},
         )
+        assert created.status_code == 201, created.text
 
         fields = {
-            item["field"]
+            item["field"]: item
             for item in _report(client, auth_headers)["untranslated_names"]
             if item["entry_type"] == "certification"
         }
 
-        assert fields == {"name", "issuer"}
+        assert set(fields) == {"name", "issuer"}
+        for field, name in {"name": "基本情報技術者", "issuer": "情報処理推進機構"}.items():
+            assert fields[field]["entry_id"] == created.json()["id"]
+            assert fields[field]["recorded_name"] == name
 
     def test_a_name_already_in_english_is_not_reported(self, client, auth_headers, profile):
-        client.post(
-            "/api/v1/profile/experiences",
-            headers=auth_headers,
-            json={
-                "employer_name": "Example Corp",
-                "job_title": "Software Engineer",
-                "started_on": "2021-04-01",
-            },
-        )
+        _record_english_experience(client, auth_headers)
 
         assert _report(client, auth_headers)["untranslated_names"] == []
 
