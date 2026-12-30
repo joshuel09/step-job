@@ -1,16 +1,16 @@
 # T066 — partial regression audit
 
-Current checkpoint (2026-12-30): **379 audited / 146 pending / 525 selected**.
+Current checkpoint (2026-12-30): **395 audited / 130 pending / 525 selected**.
 Seven unit modules (294 cases), standalone controls outside the modules below
 (5), snapshot (9), traceability (9), long-career (7), font (3), feature-005
-agreement (7), proper names (15), generation (19), and staleness (11) have
-recorded mutation failures. The two
+agreement (7), proper names (15), generation (19), staleness (11), and readiness
+integration (16) have recorded mutation failures. The two
 previously audited proper-name oracle controls are included in that module's
 15 cases, not counted again among standalone controls.
 This explicit inventory does not establish all of T066's scope. T066 stays open.
 
-Current publication increment: [#221](https://github.com/joshuel09/step-job/issues/221).
-Previous increments #207, #209, #211, #213, #215, #217, and #219 merged in PRs #208, #210, #212, #214, #216, #218, and #220.
+Current publication increment: [#223](https://github.com/joshuel09/step-job/issues/223).
+Previous increments #207, #209, #211, #213, #215, #217, #219, and #221 merged in PRs #208, #210, #212, #214, #216, #218, #220, and #222.
 Parent audit: [#203](https://github.com/joshuel09/step-job/issues/203).
 Dated checkpoints below preserve historical findings and earlier limitations;
 Git, Obsidian, Chromium, and local PostgreSQL are now available. Older unit
@@ -572,4 +572,33 @@ changed. Exact evidence:
 [test-audit-staleness-evidence.json](./test-audit-staleness-evidence.json).
 
 Selected inventory: **379 audited / 146 pending / 525 collected**. Full T066
+remains open.
+
+
+## Readiness integration module completed — 2026-12-30
+
+All 16 original readiness integration cases passed with each of three
+separate faults: rejected English-example creation, first-field source text
+reused for every field, or zero UUIDs in reported entries. The absence checks
+never established that the English example existed, and the multi-field test
+checked only one source value and no entry IDs.
+
+The English setup now verifies creation and a subsequent read with exact
+input values. All Japanese field texts and IDs are checked; labels are tied
+to entry types; proper-name/certification reports verify their IDs and source
+names. Story creation/readback is explicit before checking exclusion. The
+approval case verifies stored English and unchanged Japanese source before
+checking that only the approved field leaves the list. These are test gaps,
+not observed production readiness/source corruption.
+
+All 16 integration cases have evidence across 24 application faults, covering
+requirements, report/generation agreement, lookup semantics, field data and
+identity, approval effects, positive setup, English/story filtering, names,
+and certification issuers. Every source change was restored byte-for-byte in
+an isolated pytest process; the restored module passed 16 cases. These are
+separate from the seven readiness unit cases already counted earlier.
+Exact evidence:
+[test-audit-readiness-integration-evidence.json](./test-audit-readiness-integration-evidence.json).
+
+Selected inventory: **395 audited / 130 pending / 525 collected**. Full T066
 remains open.
