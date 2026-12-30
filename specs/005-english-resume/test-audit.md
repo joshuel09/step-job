@@ -1,16 +1,16 @@
 # T066 — partial regression audit
 
-Current checkpoint (2026-12-29): **368 audited / 157 pending / 525 selected**.
+Current checkpoint (2026-12-30): **379 audited / 146 pending / 525 selected**.
 Seven unit modules (294 cases), standalone controls outside the modules below
 (5), snapshot (9), traceability (9), long-career (7), font (3), feature-005
-agreement (7), proper names (15), and generation (19) have recorded mutation
-failures. The two
+agreement (7), proper names (15), generation (19), and staleness (11) have
+recorded mutation failures. The two
 previously audited proper-name oracle controls are included in that module's
 15 cases, not counted again among standalone controls.
 This explicit inventory does not establish all of T066's scope. T066 stays open.
 
-Current publication increment: [#219](https://github.com/joshuel09/step-job/issues/219).
-Previous increments #207, #209, #211, #213, #215, and #217 merged in PRs #208, #210, #212, #214, #216, and #218.
+Current publication increment: [#221](https://github.com/joshuel09/step-job/issues/221).
+Previous increments #207, #209, #211, #213, #215, #217, and #219 merged in PRs #208, #210, #212, #214, #216, #218, and #220.
 Parent audit: [#203](https://github.com/joshuel09/step-job/issues/203).
 Dated checkpoints below preserve historical findings and earlier limitations;
 Git, Obsidian, Chromium, and local PostgreSQL are now available. Older unit
@@ -543,4 +543,33 @@ pytest process. The restored module passed 19 cases.
 Exact evidence:
 [test-audit-generation-evidence.json](./test-audit-generation-evidence.json).
 Selected inventory: **368 audited / 157 pending / 525 collected**. Full T066
+remains open.
+
+
+## Approval staleness module completed — 2026-12-30
+
+All 11 original staleness cases passed when a temporary story-update fault
+deleted the story's approvals. The stale-story filtering case accepted an
+empty report without proving a stale approval existed, and the retention
+case never edited its story. Both now share explicit successful creation,
+approval and source-edit setup. The filtering case verifies the actual stale
+approval and current source through the translations API before checking the
+resume report; the retention case checks the stored row after editing.
+
+The old reapproval guard also passed when repeat approval deleted its row.
+It now checks response success, exact new English, non-stale state, and the
+retained approval through a subsequent API read before accepting an empty
+stale list. It also rejects deletion followed by a valid-looking updated
+response. These are test guard gaps, not observed production approval loss.
+
+All 11 module cases have mutation evidence across 15 application-lifecycle
+faults: stale/current source and English reporting, work/story retention,
+rendered approvals, nonblocking readiness, missing-versus-stale distinction,
+story filtering, unrelated edits, round trips and reapproval persistence.
+Every source mutation was restored byte-for-byte in an isolated pytest
+process; the restored module passed 11 cases. No fingerprint algorithm was
+changed. Exact evidence:
+[test-audit-staleness-evidence.json](./test-audit-staleness-evidence.json).
+
+Selected inventory: **379 audited / 146 pending / 525 collected**. Full T066
 remains open.
