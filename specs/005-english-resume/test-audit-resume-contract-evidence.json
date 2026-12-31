@@ -1,0 +1,156 @@
+{
+  "checkpoint": "2026-12-31",
+  "scope": "All 16 resume contract cases; includes one previously recorded include_skills default control",
+  "collected_case_count": 16,
+  "restored_module_passed": 16,
+  "pre_fix_probes": [
+    {
+      "fault": "force-a4",
+      "result": "16 existing cases passed"
+    },
+    {
+      "fault": "deny-cors-origin",
+      "result": "16 existing cases passed"
+    },
+    {
+      "fault": "remove-readiness-route",
+      "result": "16 existing cases passed"
+    },
+    {
+      "fault": "invent-positive-page-count",
+      "result": "16 existing cases passed"
+    }
+  ],
+  "reused_evidence_source": "test-audit-controls-evidence.json (2026-12-17)",
+  "reused_mutations": [
+    {
+      "mutation": "request defaults to excluding skills",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_resume.py::TestDocumentedRequest::test_include_skills_defaults_as_documented"
+      ]
+    }
+  ],
+  "mutations": [
+    {
+      "mutation": "wrong response media type",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_resume.py::TestDocumentedResponses::test_the_success_media_type_is_the_one_documented"
+      ]
+    },
+    {
+      "mutation": "omit documented snapshot header",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_resume.py::TestDocumentedResponses::test_every_documented_header_is_sent"
+      ]
+    },
+    {
+      "mutation": "invent positive page count",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_resume.py::TestDocumentedResponses::test_the_page_count_is_the_integer_it_is_documented_as"
+      ]
+    },
+    {
+      "mutation": "invalid snapshot UUID",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_resume.py::TestDocumentedResponses::test_the_snapshot_id_is_the_uuid_it_is_documented_as"
+      ],
+      "failure_kind": "ValueError while parsing the response UUID; intentional functional failure"
+    },
+    {
+      "mutation": "inline download",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_resume.py::TestDocumentedResponses::test_the_disposition_is_attachment_unless_previewing"
+      ]
+    },
+    {
+      "mutation": "attachment preview",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_resume.py::TestDocumentedResponses::test_and_inline_when_previewing"
+      ]
+    },
+    {
+      "mutation": "wrong validation error code",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_resume.py::TestDocumentedResponses::test_a_profile_that_cannot_produce_one_gets_the_documented_422"
+      ]
+    },
+    {
+      "mutation": "create missing profile during generation",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_resume.py::TestDocumentedResponses::test_no_profile_at_all_gets_the_documented_404"
+      ]
+    },
+    {
+      "mutation": "require optional request body",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_resume.py::TestDocumentedRequest::test_the_body_is_optional_as_documented"
+      ]
+    },
+    {
+      "mutation": "ignore requested Letter paper",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_resume.py::TestDocumentedRequest::test_every_documented_paper_size_is_accepted"
+      ]
+    },
+    {
+      "mutation": "ignore default Letter paper",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_resume.py::TestDocumentedRequest::test_the_documented_default_paper_size_is_what_a_client_gets"
+      ]
+    },
+    {
+      "mutation": "accept undocumented b5 paper",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_resume.py::TestDocumentedRequest::test_an_undocumented_paper_size_is_refused"
+      ]
+    },
+    {
+      "mutation": "deny browser origin",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_resume.py::TestHeadersReachTheBrowser::test_the_documented_headers_are_exposed_to_a_cross_origin_caller"
+      ]
+    },
+    {
+      "mutation": "deny browser credentials",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_resume.py::TestHeadersReachTheBrowser::test_the_documented_headers_are_exposed_to_a_cross_origin_caller"
+      ]
+    },
+    {
+      "mutation": "hide browser response headers",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_resume.py::TestHeadersReachTheBrowser::test_the_documented_headers_are_exposed_to_a_cross_origin_caller"
+      ]
+    },
+    {
+      "mutation": "remove generation route",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_resume.py::TestTheRouteIsNoLongerDeferred::test_it_is_served"
+      ]
+    },
+    {
+      "mutation": "remove readiness route",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_resume.py::TestTheRouteIsNoLongerDeferred::test_the_readiness_route_is_served_for_an_existing_profile"
+      ]
+    }
+  ]
+}
