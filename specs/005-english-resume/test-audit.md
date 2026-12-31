@@ -1,16 +1,17 @@
 # T066 — partial regression audit
 
-Current checkpoint (2026-12-30): **395 audited / 130 pending / 525 selected**.
+Current checkpoint (2026-12-31): **410 audited / 115 pending / 525 selected**.
 Seven unit modules (294 cases), standalone controls outside the modules below
-(5), snapshot (9), traceability (9), long-career (7), font (3), feature-005
-agreement (7), proper names (15), generation (19), staleness (11), and readiness
-integration (16) have recorded mutation failures. The two
+(4), snapshot (9), traceability (9), long-career (7), font (3), feature-005
+agreement (7), proper names (15), generation (19), staleness (11), readiness
+integration (16), and resume contract (16) have recorded mutation failures. The two
 previously audited proper-name oracle controls are included in that module's
-15 cases, not counted again among standalone controls.
+15 cases, not counted again among standalone controls. Likewise, the previously
+audited include-skills default is included in the 16 resume contract cases.
 This explicit inventory does not establish all of T066's scope. T066 stays open.
 
-Current publication increment: [#223](https://github.com/joshuel09/step-job/issues/223).
-Previous increments #207, #209, #211, #213, #215, #217, #219, and #221 merged in PRs #208, #210, #212, #214, #216, #218, #220, and #222.
+Current publication increment: [#225](https://github.com/joshuel09/step-job/issues/225).
+Previous increments #207, #209, #211, #213, #215, #217, #219, #221, and #223 merged in PRs #208, #210, #212, #214, #216, #218, #220, #222, and #224.
 Parent audit: [#203](https://github.com/joshuel09/step-job/issues/203).
 Dated checkpoints below preserve historical findings and earlier limitations;
 Git, Obsidian, Chromium, and local PostgreSQL are now available. Older unit
@@ -602,3 +603,35 @@ Exact evidence:
 
 Selected inventory: **395 audited / 130 pending / 525 collected**. Full T066
 remains open.
+
+## Resume response contract — 2026-12-31
+
+Issue [#225](https://github.com/joshuel09/step-job/issues/225), within parent #203.
+All 16 original contract cases passed under each of four separately injected
+faults: force A4 for every request, remove the allowed browser origin, remove
+the readiness route, and invent a positive page count of 99. These are verified
+regression-test gaps, not reports of faults present in production.
+
+The strengthened assertions read every delivered PDF page's dimensions against
+standard Letter/A4 dimensions, compare the page-count header with the parsed
+PDF, and check both CORS origin authorization and credentials alongside exposed
+headers. The default-paper case checks both empty and omitted request bodies.
+The obsolete readiness-deferred assertion is replaced by a missing-profile 404
+followed by profile creation and a successful readiness response. The old 404
+alone could not distinguish a missing profile from a missing route.
+
+Seventeen separate source faults were detected across the 15 newly audited
+cases. Sixteen faults produced assertion failures; the invalid-UUID response
+intentionally produces a parsing ValueError instead; it is a functional response check, not a setup error.
+Every fault was restored byte-for-byte, and the restored module passed all 16
+cases. The include-skills default control reuses its existing December 17
+evidence and contributes no new audited case. Exact failures and the four
+pre-fix probes are in `test-audit-resume-contract-evidence.json`.
+
+The selected inventory now records **410 audited / 115 pending / 525 selected**.
+The readiness test's renamed node ID is reflected in the inventory. This
+selection still does not prove the entire T066 scope; T066 and #203 remain open.
+
+Verification: full API suite **1498 passed, 3 skipped**; worker suite **15 passed**;
+Ruff clean. All 525 selected node IDs and static engine-fixture flags matched
+fresh pytest collection after the readiness test rename.

@@ -1,12 +1,12 @@
 {
-  "checkpoint": "2026-12-30",
+  "checkpoint": "2026-12-31",
   "scope": "Explicit feature-005 modules and selected shared guards; not a proof of the entire T066 scope",
   "collection_only": true,
   "database_classification": "Static engine fixture dependency; not an execution result",
   "counts": {
     "collected": 525,
-    "audit_recorded": 395,
-    "audit_pending": 130,
+    "audit_recorded": 410,
+    "audit_pending": 115,
     "database_fixture": 221
   },
   "tests": [
@@ -2432,62 +2432,62 @@
     },
     {
       "nodeid": "apps/api/tests/contract/test_resume.py::TestDocumentedResponses::test_the_success_media_type_is_the_one_documented",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/contract/test_resume.py::TestDocumentedResponses::test_every_documented_header_is_sent",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/contract/test_resume.py::TestDocumentedResponses::test_the_page_count_is_the_integer_it_is_documented_as",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/contract/test_resume.py::TestDocumentedResponses::test_the_snapshot_id_is_the_uuid_it_is_documented_as",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/contract/test_resume.py::TestDocumentedResponses::test_the_disposition_is_attachment_unless_previewing",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/contract/test_resume.py::TestDocumentedResponses::test_and_inline_when_previewing",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/contract/test_resume.py::TestDocumentedResponses::test_a_profile_that_cannot_produce_one_gets_the_documented_422",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/contract/test_resume.py::TestDocumentedResponses::test_no_profile_at_all_gets_the_documented_404",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/contract/test_resume.py::TestDocumentedRequest::test_the_body_is_optional_as_documented",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/contract/test_resume.py::TestDocumentedRequest::test_every_documented_paper_size_is_accepted",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/contract/test_resume.py::TestDocumentedRequest::test_the_documented_default_paper_size_is_what_a_client_gets",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/contract/test_resume.py::TestDocumentedRequest::test_an_undocumented_paper_size_is_refused",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
@@ -2497,17 +2497,17 @@
     },
     {
       "nodeid": "apps/api/tests/contract/test_resume.py::TestHeadersReachTheBrowser::test_the_documented_headers_are_exposed_to_a_cross_origin_caller",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/contract/test_resume.py::TestTheRouteIsNoLongerDeferred::test_it_is_served",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
-      "nodeid": "apps/api/tests/contract/test_resume.py::TestTheRouteIsNoLongerDeferred::test_the_readiness_route_is_still_honestly_deferred",
-      "mutation_audit": "pending",
+      "nodeid": "apps/api/tests/contract/test_resume.py::TestTheRouteIsNoLongerDeferred::test_the_readiness_route_is_served_for_an_existing_profile",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {

@@ -6,11 +6,14 @@ happen, which is the gap a client written from the contract falls into.
 These tests read the contract and hold the route to it.
 """
 
+import io
 import uuid
 from pathlib import Path
 
 import pytest
 import yaml
+from pypdf import PdfReader
+from reportlab.lib.pagesizes import A4, letter
 
 CONTRACT = (
     Path(__file__).resolve().parents[4]
@@ -21,6 +24,16 @@ CONTRACT = (
 )
 ROUTE = "/profile/documents/resume"
 PATH = f"/api/v1{ROUTE}"
+
+
+def _assert_paper(pdf: bytes, size: str) -> None:
+    """Compare the delivered pages with standard dimensions, not the renderer."""
+    expected = {"letter": letter, "a4": A4}[size]
+    pages = PdfReader(io.BytesIO(pdf)).pages
+    assert pages
+    for page in pages:
+        dimensions = (float(page.mediabox.width), float(page.mediabox.height))
+        assert dimensions == pytest.approx(expected, abs=0.01)
 
 
 @pytest.fixture(scope="module")
@@ -54,6 +67,9 @@ class TestDocumentedResponses:
         assert schema["type"] == "integer"
 
         assert int(generated.headers["X-Document-Pages"]) >= 1
+        assert int(generated.headers["X-Document-Pages"]) == len(
+            PdfReader(io.BytesIO(generated.content)).pages
+        )
 
     def test_the_snapshot_id_is_the_uuid_it_is_documented_as(self, contract, generated):
         schema = contract["paths"][ROUTE]["post"]["responses"]["200"]["headers"]["X-Snapshot-Id"][
@@ -115,6 +131,7 @@ class TestDocumentedRequest:
         for size in documented:
             response = client.post(PATH, headers=auth_headers, json={"paper_size": size})
             assert response.status_code == 200, (size, response.text)
+            _assert_paper(response.content, size)
 
     def test_the_documented_default_paper_size_is_what_a_client_gets(
         self, contract, client, auth_headers, resume_profile
@@ -127,6 +144,10 @@ class TestDocumentedRequest:
         documented = contract["components"]["schemas"]["PaperSize"]["default"]
 
         assert str(ResumeRequest().paper_size) == documented
+        for body in ({}, None):
+            response = client.post(PATH, headers=auth_headers, json=body)
+            assert response.status_code == 200, response.text
+            _assert_paper(response.content, documented)
 
     def test_an_undocumented_paper_size_is_refused(self, client, auth_headers, resume_profile):
         response = client.post(PATH, headers=auth_headers, json={"paper_size": "b5"})
@@ -160,6 +181,8 @@ class TestHeadersReachTheBrowser:
     ):
         response = client.post(PATH, headers={**auth_headers, "Origin": self.ORIGIN}, json={})
         assert response.status_code == 200
+        assert response.headers.get("access-control-allow-origin") == self.ORIGIN
+        assert response.headers.get("access-control-allow-credentials") == "true"
 
         exposed = {
             h.strip().lower()
@@ -176,7 +199,12 @@ class TestTheRouteIsNoLongerDeferred:
         off that list."""
         assert client.post(PATH, headers=auth_headers, json={}).status_code == 200
 
-    def test_the_readiness_route_is_still_honestly_deferred(self, client, auth_headers):
-        """It is User Story 2, and claiming otherwise would make the
-        deferred list the thing that is wrong."""
+    def test_the_readiness_route_is_served_for_an_existing_profile(self, client, auth_headers):
+        """A missing profile is a 404; that alone cannot prove a route exists."""
         assert client.get(f"{PATH}/readiness", headers=auth_headers).status_code == 404
+        created = client.post("/api/v1/profile", headers=auth_headers)
+        assert created.status_code == 201, created.text
+        response = client.get(f"{PATH}/readiness", headers=auth_headers)
+        assert response.status_code == 200, response.text
+        assert response.json()["can_generate"] is False
+        assert response.json()["missing_required"]
