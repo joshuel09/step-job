@@ -1,0 +1,187 @@
+{
+  "checkpoint": "2027-01-01",
+  "scope": "All 17 translation contract cases, including two previously recorded contract controls",
+  "collected_case_count": 17,
+  "restored_module_passed": 17,
+  "pre_fix_probes": [
+    {
+      "fault": "skip-delete",
+      "result": "17 existing cases passed"
+    },
+    {
+      "fault": "discard-stale-approvals",
+      "result": "17 existing cases passed"
+    },
+    {
+      "fault": "rewrite-approved-text",
+      "result": "17 existing cases passed"
+    }
+  ],
+  "reused_evidence_source": "test-audit-controls-evidence.json (2026-12-17)",
+  "reused_mutations": [
+    {
+      "mutation": "contract adds an untested response",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_translations.py::TestEveryDocumentedStatusActuallyHappens::test_the_documented_set_is_the_one_these_tests_cover"
+      ]
+    },
+    {
+      "mutation": "contract omits stale query parameter",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_translations.py::TestWhatTheListRouteIsDocumentedToTake::test_the_stale_filter_is_a_documented_parameter"
+      ]
+    }
+  ],
+  "mutations": [
+    {
+      "mutation": "rewrite approved text",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_translations.py::TestEveryDocumentedStatusActuallyHappens::test_approving_returns_200"
+      ]
+    },
+    {
+      "mutation": "discard stored approval after reporting success",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_translations.py::TestEveryDocumentedStatusActuallyHappens::test_approving_returns_200"
+      ]
+    },
+    {
+      "mutation": "accept blank approval",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_translations.py::TestEveryDocumentedStatusActuallyHappens::test_a_blank_approval_returns_422"
+      ]
+    },
+    {
+      "mutation": "misclassify missing entry as validation error",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_translations.py::TestEveryDocumentedStatusActuallyHappens::test_an_entry_on_no_profile_returns_404"
+      ]
+    },
+    {
+      "mutation": "create missing profile on list",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_translations.py::TestEveryDocumentedStatusActuallyHappens::test_listing_without_a_profile_returns_404"
+      ]
+    },
+    {
+      "mutation": "misclassify unauthorised caller",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_translations.py::TestEveryDocumentedStatusActuallyHappens::test_an_unauthorised_caller_returns_401"
+      ]
+    },
+    {
+      "mutation": "skip approved translation deletion",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_translations.py::TestEveryDocumentedStatusActuallyHappens::test_deleting_returns_204_and_no_body"
+      ]
+    },
+    {
+      "mutation": "delete sibling translations too",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_translations.py::TestEveryDocumentedStatusActuallyHappens::test_deleting_returns_204_and_no_body"
+      ]
+    },
+    {
+      "mutation": "silently accept missing translation deletion",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_translations.py::TestEveryDocumentedStatusActuallyHappens::test_deleting_something_that_is_not_there_returns_404"
+      ]
+    },
+    {
+      "mutation": "return wrong draft source text",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_translations.py::TestEveryDocumentedStatusActuallyHappens::test_drafting_returns_200"
+      ]
+    },
+    {
+      "mutation": "automatically approve an unreviewed draft",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_translations.py::TestEveryDocumentedStatusActuallyHappens::test_drafting_returns_200"
+      ]
+    },
+    {
+      "mutation": "draft already English source",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_translations.py::TestEveryDocumentedStatusActuallyHappens::test_drafting_what_is_already_english_returns_422"
+      ]
+    },
+    {
+      "mutation": "misclassify unreachable provider",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_translations.py::TestTheTwoWaysDraftingFails::test_an_unreachable_service_is_503"
+      ]
+    },
+    {
+      "mutation": "misclassify unusable provider answer",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_translations.py::TestTheTwoWaysDraftingFails::test_an_unusable_answer_is_502"
+      ]
+    },
+    {
+      "mutation": "wrong unreachable provider error code",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_translations.py::TestTheTwoWaysDraftingFails::test_the_documented_error_shape_comes_back[unavailable-503]"
+      ]
+    },
+    {
+      "mutation": "wrong unusable answer error code",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_translations.py::TestTheTwoWaysDraftingFails::test_the_documented_error_shape_comes_back[invalid-502]"
+      ]
+    },
+    {
+      "mutation": "omit error messages",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_translations.py::TestTheTwoWaysDraftingFails::test_the_documented_error_shape_comes_back[unavailable-503]",
+        "apps/api/tests/contract/test_translations.py::TestTheTwoWaysDraftingFails::test_the_documented_error_shape_comes_back[invalid-502]"
+      ]
+    },
+    {
+      "mutation": "give up before transient retry",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_translations.py::TestTheTwoWaysDraftingFails::test_a_momentary_outage_is_retried_rather_than_reported"
+      ]
+    },
+    {
+      "mutation": "discard stale approvals from listing",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_translations.py::TestWhatTheListRouteIsDocumentedToTake::test_it_narrows_the_list"
+      ]
+    },
+    {
+      "mutation": "ignore stale filter",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_translations.py::TestWhatTheListRouteIsDocumentedToTake::test_it_narrows_the_list"
+      ]
+    },
+    {
+      "mutation": "mark all approvals fresh",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_translations.py::TestWhatTheListRouteIsDocumentedToTake::test_it_narrows_the_list"
+      ]
+    }
+  ]
+}
