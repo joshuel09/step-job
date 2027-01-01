@@ -1,17 +1,19 @@
 # T066 — partial regression audit
 
-Current checkpoint (2026-12-31): **410 audited / 115 pending / 525 selected**.
+Current checkpoint (2027-01-01): **425 audited / 100 pending / 525 selected**.
 Seven unit modules (294 cases), standalone controls outside the modules below
-(4), snapshot (9), traceability (9), long-career (7), font (3), feature-005
+(2), snapshot (9), traceability (9), long-career (7), font (3), feature-005
 agreement (7), proper names (15), generation (19), staleness (11), readiness
-integration (16), and resume contract (16) have recorded mutation failures. The two
+integration (16), resume contract (16), and translation contract (17) have
+recorded mutation failures. The two
 previously audited proper-name oracle controls are included in that module's
 15 cases, not counted again among standalone controls. Likewise, the previously
-audited include-skills default is included in the 16 resume contract cases.
+audited include-skills default is included in the 16 resume contract cases, and
+the two translation contract controls are included in that module's 17 cases.
 This explicit inventory does not establish all of T066's scope. T066 stays open.
 
-Current publication increment: [#225](https://github.com/joshuel09/step-job/issues/225).
-Previous increments #207, #209, #211, #213, #215, #217, #219, #221, and #223 merged in PRs #208, #210, #212, #214, #216, #218, #220, #222, and #224.
+Current publication increment: [#227](https://github.com/joshuel09/step-job/issues/227).
+Previous increments #207, #209, #211, #213, #215, #217, #219, #221, #223, and #225 merged in PRs #208, #210, #212, #214, #216, #218, #220, #222, #224, and #226.
 Parent audit: [#203](https://github.com/joshuel09/step-job/issues/203).
 Dated checkpoints below preserve historical findings and earlier limitations;
 Git, Obsidian, Chromium, and local PostgreSQL are now available. Older unit
@@ -635,3 +637,34 @@ selection still does not prove the entire T066 scope; T066 and #203 remain open.
 Verification: full API suite **1498 passed, 3 skipped**; worker suite **15 passed**;
 Ruff clean. All 525 selected node IDs and static engine-fixture flags matched
 fresh pytest collection after the readiness test rename.
+
+## Translation contract effects — 2027-01-01
+
+Issue [#227](https://github.com/joshuel09/step-job/issues/227), within parent #203.
+All 17 original contract cases passed with deletion disabled, with stale
+approvals discarded from listings, or with approved text rewritten. Each
+fault was applied separately and restored byte-for-byte. These are verified
+regression-test gaps, not observed production defects.
+
+The approval check now verifies exact text, including surrounding spaces,
+subject identity, and readback. Deletion proves that the target existed, is
+gone afterward, and a second approval survives unchanged. The stale-filter
+case creates two approvals, edits one source through the API, and compares
+the full fresh/stale response bodies and IDs for unfiltered and filtered
+requests. Drafting checks the returned subject and source and leaves no
+approval stored. Provider error bodies must contain the correct code and
+a nonempty message, in addition to the documented keys and status.
+
+Twenty-one isolated source faults were detected across the 15 newly audited
+cases. All temporary source changes were restored byte-for-byte, and the
+restored module passed all 17 cases. The two existing documentation controls
+reuse their December 17 evidence; they contribute no newly audited cases.
+Exact failure IDs and the three pre-fix probes are recorded in
+`test-audit-translation-contract-evidence.json`.
+
+Selected inventory: **425 audited / 100 pending / 525 selected**. T066 and
+parent #203 remain open; the selection still needs scope reconciliation.
+
+Verification: API **1498 passed, 3 skipped**; worker **15 passed**; Ruff clean.
+Fresh pytest collection matched all 525 selected node IDs and static
+engine-fixture flags. No temporary production changes remain.

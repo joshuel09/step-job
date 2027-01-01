@@ -50,6 +50,7 @@ def entry(client, auth_headers, profile) -> str:
         json={
             "employer_name": "株式会社サンプル",
             "job_title": "課長",
+            "description": "業務を担当した。",
             "started_on": "2019-04-01",
         },
     )
@@ -63,6 +64,24 @@ def _subject(entry_id: str) -> dict:
 
 def _statuses(contract: dict, route: str, method: str) -> set[str]:
     return set(contract["paths"][route][method]["responses"])
+
+
+def _approve(client, auth_headers, entry: str, text: str, field: str = "job_title") -> dict:
+    subject = _subject(entry) | {"field": field}
+    response = client.put(PATH, headers=auth_headers, json=subject | {"text": text})
+    assert response.status_code == 200, response.text
+    stored = response.json()
+    assert {key: stored[key] for key in subject} == subject
+    assert stored["text"] == text
+    assert stored["is_stale"] is False
+    assert uuid.UUID(stored["id"])
+    return stored
+
+
+def _listed(client, auth_headers, query: str = "") -> list[dict]:
+    response = client.get(f"{PATH}{query}", headers=auth_headers)
+    assert response.status_code == 200, response.text
+    return response.json()
 
 
 class TestEveryDocumentedStatusActuallyHappens:
@@ -90,11 +109,8 @@ class TestEveryDocumentedStatusActuallyHappens:
         }
 
     def test_approving_returns_200(self, client, auth_headers, entry):
-        response = client.put(
-            PATH, headers=auth_headers, json=_subject(entry) | {"text": "Manager"}
-        )
-
-        assert response.status_code == 200, response.text
+        stored = _approve(client, auth_headers, entry, "  Manager  ")
+        assert _listed(client, auth_headers) == [stored]
 
     def test_a_blank_approval_returns_422(self, client, auth_headers, entry):
         response = client.put(PATH, headers=auth_headers, json=_subject(entry) | {"text": " "})
@@ -113,14 +129,16 @@ class TestEveryDocumentedStatusActuallyHappens:
         assert client.get(PATH).status_code == 401
 
     def test_deleting_returns_204_and_no_body(self, client, auth_headers, entry):
-        stored = client.put(
-            PATH, headers=auth_headers, json=_subject(entry) | {"text": "Manager"}
-        ).json()
+        stored = _approve(client, auth_headers, entry, "Manager")
+        sibling = _approve(client, auth_headers, entry, "Handled operations.", "description")
+        assert {row["id"] for row in _listed(client, auth_headers)} == {stored["id"], sibling["id"]}
 
         response = client.delete(f"{PATH}/{stored['id']}", headers=auth_headers)
 
         assert response.status_code == 204, response.text
         assert not response.content
+        assert _listed(client, auth_headers) == [sibling]
+        assert client.delete(f"{PATH}/{stored['id']}", headers=auth_headers).status_code == 404
 
     def test_deleting_something_that_is_not_there_returns_404(self, client, auth_headers, profile):
         response = client.delete(f"{PATH}/{uuid.uuid4()}", headers=auth_headers)
@@ -128,7 +146,14 @@ class TestEveryDocumentedStatusActuallyHappens:
         assert response.status_code == 404, response.text
 
     def test_drafting_returns_200(self, client, auth_headers, entry):
-        assert client.post(DRAFTS, headers=auth_headers, json=_subject(entry)).status_code == 200
+        assert _listed(client, auth_headers) == []
+        response = client.post(DRAFTS, headers=auth_headers, json=_subject(entry))
+        assert response.status_code == 200, response.text
+        draft = response.json()
+        assert {key: draft[key] for key in _subject(entry)} == _subject(entry)
+        assert draft["source_text"] == "課長"
+        assert draft["text"].strip()
+        assert _listed(client, auth_headers) == []
 
     def test_drafting_what_is_already_english_returns_422(self, client, auth_headers, profile):
         english = client.post(
@@ -188,6 +213,10 @@ class TestTheTwoWaysDraftingFails:
         assert response.status_code == status, response.text
         documented = contract["components"]["schemas"]["Error"]["required"]
         assert set(documented) <= set(response.json()), response.text
+        expected = {503: "upstream_unavailable", 502: "upstream_unusable"}
+        assert response.json()["code"] == expected[status]
+        assert isinstance(response.json()["message"], str)
+        assert response.json()["message"].strip()
 
     def test_a_momentary_outage_is_retried_rather_than_reported(
         self, client, auth_headers, entry, monkeypatch
@@ -211,8 +240,21 @@ class TestWhatTheListRouteIsDocumentedToTake:
         assert "stale" in documented
 
     def test_it_narrows_the_list(self, client, auth_headers, entry):
-        client.put(PATH, headers=auth_headers, json=_subject(entry) | {"text": "Manager"})
-
-        assert len(client.get(PATH, headers=auth_headers).json()) == 1
-        assert client.get(f"{PATH}?stale=true", headers=auth_headers).json() == []
-        assert len(client.get(f"{PATH}?stale=false", headers=auth_headers).json()) == 1
+        stale = _approve(client, auth_headers, entry, "Manager")
+        fresh = _approve(client, auth_headers, entry, "Handled operations.", "description")
+        changed = client.patch(
+            f"/api/v1/profile/experiences/{entry}",
+            headers=auth_headers,
+            json={"job_title": "部長"},
+        )
+        assert changed.status_code == 200, changed.text
+        assert changed.json()["job_title"] == "部長"
+        expected_stale = stale | {"is_stale": True, "source_text": "部長"}
+        listed = _listed(client, auth_headers)
+        assert len(listed) == 2
+        assert {row["id"]: row for row in listed} == {
+            stale["id"]: expected_stale,
+            fresh["id"]: fresh,
+        }
+        assert _listed(client, auth_headers, "?stale=true") == [expected_stale]
+        assert _listed(client, auth_headers, "?stale=false") == [fresh]
