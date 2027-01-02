@@ -1,0 +1,84 @@
+{
+  "checkpoint": "2027-01-02",
+  "scope": "Eight feature-005 response schema cases; the shared schema validator also covers other features",
+  "collected_case_count": 8,
+  "restored_module_passed": 8,
+  "pre_fix_probes": [
+    {
+      "fault": "malformed-draft-uuid",
+      "result": "8 existing cases passed"
+    },
+    {
+      "fault": "malformed-approval-timestamp",
+      "result": "8 existing cases passed"
+    }
+  ],
+  "mutations": [
+    {
+      "mutation": "malformed draft UUID",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_response_schemas.py::TestTranslations::test_a_draft"
+      ]
+    },
+    {
+      "mutation": "malformed draft alternative options",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_response_schemas.py::TestTranslations::test_a_draft"
+      ]
+    },
+    {
+      "mutation": "malformed approval UUID",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_response_schemas.py::TestTranslations::test_an_approval"
+      ]
+    },
+    {
+      "mutation": "malformed approval timestamp",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_response_schemas.py::TestTranslations::test_an_approval"
+      ]
+    },
+    {
+      "mutation": "malformed listed approval timestamp",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_response_schemas.py::TestTranslations::test_the_stored_list_with_a_stale_approval_in_it"
+      ]
+    },
+    {
+      "mutation": "malformed readiness field UUID",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_response_schemas.py::TestTranslations::test_the_readiness_report"
+      ]
+    },
+    {
+      "mutation": "malformed readiness name UUID",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_response_schemas.py::TestTranslations::test_the_readiness_report"
+      ]
+    },
+    {
+      "mutation": "malformed readiness stale timestamp",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_response_schemas.py::TestTranslations::test_the_readiness_report"
+      ]
+    },
+    {
+      "mutation": "omit required error code",
+      "detected": true,
+      "failures": [
+        "apps/api/tests/contract/test_response_schemas.py::TestTranslations::test_listing_without_a_profile",
+        "apps/api/tests/contract/test_response_schemas.py::TestTranslations::test_approving_against_an_entry_that_is_not_there",
+        "apps/api/tests/contract/test_response_schemas.py::TestTranslations::test_the_readiness_report_without_a_profile",
+        "apps/api/tests/contract/test_response_schemas.py::TestTranslations::test_a_blank_approval"
+      ]
+    }
+  ]
+}
