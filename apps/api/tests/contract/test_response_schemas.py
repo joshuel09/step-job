@@ -17,7 +17,7 @@ there. Adding a route without doing one of the two fails the last test.
 import uuid
 
 import pytest
-from jsonschema import Draft202012Validator
+from jsonschema import Draft202012Validator, FormatChecker
 
 from .schemas import contract, features, response_schema
 
@@ -32,6 +32,11 @@ ENGLISH = "005-english-resume"
 # than what someone intended.
 VALIDATED: set[tuple[str, str, str, str]] = set()
 
+# JSON Schema treats formats as annotations unless a checker is supplied.
+# Naming the supported formats explicitly also fails at import if an optional
+# checker dependency disappears, rather than silently accepting bad timestamps.
+FORMATS = FormatChecker(formats=["uuid", "date", "date-time"])
+
 
 def check(feature: str, path: str, method: str, status: int, body) -> None:
     """Validate one response body against its documented schema.
@@ -41,7 +46,10 @@ def check(feature: str, path: str, method: str, status: int, body) -> None:
     dozen runs.
     """
     schema = response_schema(feature, path, method, status)
-    errors = sorted(Draft202012Validator(schema).iter_errors(body), key=lambda e: e.json_path)
+    errors = sorted(
+        Draft202012Validator(schema, format_checker=FORMATS).iter_errors(body),
+        key=lambda e: e.json_path,
+    )
     if errors:
         detail = "\n".join(f"  {e.json_path}: {e.message}" for e in errors)
         raise AssertionError(

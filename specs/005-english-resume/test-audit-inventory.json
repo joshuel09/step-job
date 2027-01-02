@@ -1,12 +1,12 @@
 {
-  "checkpoint": "2027-01-01",
+  "checkpoint": "2027-01-02",
   "scope": "Explicit feature-005 modules and selected shared guards; not a proof of the entire T066 scope",
   "collection_only": true,
   "database_classification": "Static engine fixture dependency; not an execution result",
   "counts": {
     "collected": 525,
-    "audit_recorded": 425,
-    "audit_pending": 100,
+    "audit_recorded": 433,
+    "audit_pending": 92,
     "database_fixture": 221
   },
   "tests": [
@@ -2597,42 +2597,42 @@
     },
     {
       "nodeid": "apps/api/tests/contract/test_response_schemas.py::TestTranslations::test_a_draft",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/contract/test_response_schemas.py::TestTranslations::test_an_approval",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/contract/test_response_schemas.py::TestTranslations::test_the_stored_list_with_a_stale_approval_in_it",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/contract/test_response_schemas.py::TestTranslations::test_listing_without_a_profile",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/contract/test_response_schemas.py::TestTranslations::test_approving_against_an_entry_that_is_not_there",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/contract/test_response_schemas.py::TestTranslations::test_the_readiness_report",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/contract/test_response_schemas.py::TestTranslations::test_the_readiness_report_without_a_profile",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     },
     {
       "nodeid": "apps/api/tests/contract/test_response_schemas.py::TestTranslations::test_a_blank_approval",
-      "mutation_audit": "pending",
+      "mutation_audit": "recorded",
       "database_fixture_in_closure": true
     }
   ]

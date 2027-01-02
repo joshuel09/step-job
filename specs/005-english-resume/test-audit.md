@@ -1,10 +1,11 @@
 # T066 — partial regression audit
 
-Current checkpoint (2027-01-01): **425 audited / 100 pending / 525 selected**.
+Current checkpoint (2027-01-02): **433 audited / 92 pending / 525 selected**.
 Seven unit modules (294 cases), standalone controls outside the modules below
 (2), snapshot (9), traceability (9), long-career (7), font (3), feature-005
 agreement (7), proper names (15), generation (19), staleness (11), readiness
-integration (16), resume contract (16), and translation contract (17) have
+integration (16), resume contract (16), translation contract (17), and
+feature-005 response schemas (8) have
 recorded mutation failures. The two
 previously audited proper-name oracle controls are included in that module's
 15 cases, not counted again among standalone controls. Likewise, the previously
@@ -12,8 +13,8 @@ audited include-skills default is included in the 16 resume contract cases, and
 the two translation contract controls are included in that module's 17 cases.
 This explicit inventory does not establish all of T066's scope. T066 stays open.
 
-Current publication increment: [#227](https://github.com/joshuel09/step-job/issues/227).
-Previous increments #207, #209, #211, #213, #215, #217, #219, #221, #223, and #225 merged in PRs #208, #210, #212, #214, #216, #218, #220, #222, #224, and #226.
+Current publication increment: [#229](https://github.com/joshuel09/step-job/issues/229).
+Previous increments #207, #209, #211, #213, #215, #217, #219, #221, #223, #225, and #227 merged in PRs #208, #210, #212, #214, #216, #218, #220, #222, #224, #226, and #228.
 Parent audit: [#203](https://github.com/joshuel09/step-job/issues/203).
 Dated checkpoints below preserve historical findings and earlier limitations;
 Git, Obsidian, Chromium, and local PostgreSQL are now available. Older unit
@@ -668,3 +669,37 @@ parent #203 remain open; the selection still needs scope reconciliation.
 Verification: API **1498 passed, 3 skipped**; worker **15 passed**; Ruff clean.
 Fresh pytest collection matched all 525 selected node IDs and static
 engine-fixture flags. No temporary production changes remain.
+
+## Response schema formats — 2027-01-02
+
+Issue [#229](https://github.com/joshuel09/step-job/issues/229), within parent #203.
+All eight feature-005 response-schema cases passed when a draft response
+contained a malformed UUID or an approval response contained a malformed
+timestamp. Each fault bypassed response-model serialization using a raw JSON
+response while keeping the HTTP status and field types valid. The underlying
+JSON Schema validator treated format keywords as annotations, not assertions.
+This is a regression-test validator defect, not an observed production fault.
+
+The shared validator now explicitly checks UUID, date, and date-time formats.
+The API's development extra includes `rfc3339-validator`, which supplies
+jsonschema's optional date-time checker. Naming these formats explicitly makes
+a missing checker fail during import instead of silently skipping timestamps.
+Application runtime dependencies and routes are unchanged. All 59 response
+schema cases passed with the format checker enabled.
+
+Nine isolated source faults were detected across the eight selected cases:
+malformed draft/approval UUIDs, malformed approval/listed/stale timestamps,
+malformed nested readiness UUIDs, a draft alternative with too few options,
+and missing error codes on the four error responses. Exact failure IDs and
+two pre-fix probes are in `test-audit-response-schema-evidence.json`. Every
+fault was restored byte-for-byte; all eight restored cases passed.
+
+Selected inventory: **433 audited / 92 pending / 525 selected**. Remaining
+selected cases are personal-data exclusion (36), translation flow (34), and
+truthfulness (22 pending, with two existing controls already recorded). T066
+and parent #203 remain open, including scope reconciliation.
+
+Verification: API **1498 passed, 3 skipped**; worker **15 passed**; Ruff clean.
+Fresh collection matched all 525 selected IDs and static engine-fixture flags.
+Direct format controls accepted valid UUID/date/timestamp examples and rejected
+an invalid UUID, February 30, and a timestamp without a timezone.

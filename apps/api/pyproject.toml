@@ -35,6 +35,8 @@ dev = [
     # Validates real response bodies against the documented schemas. Test-only:
     # the application never validates its own output at runtime.
     "jsonschema>=4.23",
+    # Enables jsonschema's optional RFC 3339 date-time format checker.
+    "rfc3339-validator>=0.1.4",
 ]
 
 [build-system]
